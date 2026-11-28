@@ -1,4 +1,4 @@
-export type AppTab = 'workbench' | 'marketplace' | 'diy' | 'academy' | 'cloud' | 'help';
+export type AppTab = 'home' | 'workbench' | 'marketplace' | 'diy' | 'academy' | 'cloud' | 'help';
 
 export type LanguageCode = 'en' | 'vi';
 

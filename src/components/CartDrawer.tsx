@@ -98,9 +98,9 @@ export function CartDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white dark:bg-[#0D1829] h-full border-l border-slate-300 dark:border-slate-800 flex flex-col justify-between overflow-hidden"
+        className="w-full max-w-md bg-white dark:bg-[#121940] h-full border-l border-slate-300 dark:border-slate-800 flex flex-col justify-between overflow-hidden"
       >
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex items-center justify-between">
           <div>
             <h2 id="cart-drawer-title" className="text-base font-display font-bold text-slate-900 dark:text-white">
               Hardware Procurement Cart
@@ -142,16 +142,16 @@ export function CartDrawer({
                   setConfirmedVndTotal(null);
                   onClose();
                 }}
-                className="px-4 py-2 text-xs font-medium text-white bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg"
+                className="px-4 py-2 text-xs font-medium text-white bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg"
               >
-                Continue Engineering
+                Keep building
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="py-12 text-center space-y-2">
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">Your hardware cart is empty</p>
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">Your cart is empty</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Add parts from the Marketplace, DIY Blueprints, or your Workbench Bill of Materials.
+                Add parts from Parts or Projects, or add a whole circuit from the workbench’s bill of materials.
               </p>
             </div>
           ) : (
@@ -169,7 +169,7 @@ export function CartDrawer({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <div className="inline-flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-[#081020]">
+                      <div className="inline-flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-[#0a0e26]">
                         <button
                           type="button"
                           aria-label={`Decrease quantity of ${item.name}`}
@@ -217,7 +217,7 @@ export function CartDrawer({
                     id="ship-tier"
                     value={shippingTier}
                     onChange={(e) => setShippingTier(e.target.value as 'Standard' | 'Express Lab')}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#081020] text-slate-900 dark:text-slate-100"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100"
                   >
                     <option value="Standard">Standard Ground (25.000₫ · Free over 500.000₫)</option>
                     <option value="Express Lab">Express Lab Overnight (45.000₫ / $14.50)</option>
@@ -235,7 +235,7 @@ export function CartDrawer({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Nguyễn Minh Khôi"
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#081020] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
 
@@ -250,7 +250,7 @@ export function CartDrawer({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="khoi@hcmut.edu.vn"
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#081020] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
 
@@ -265,7 +265,7 @@ export function CartDrawer({
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                     placeholder="268 Lý Thường Kiệt, P.14, Q.10, TP.HCM"
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#081020] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
 
@@ -283,7 +283,7 @@ export function CartDrawer({
         </div>
 
         {items.length > 0 && !confirmedOrder && (
-          <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] space-y-3">
+          <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] space-y-3">
             <div className="space-y-1 text-xs">
               <div className="flex justify-between text-slate-600 dark:text-slate-400">
                 <span>Subtotal</span>

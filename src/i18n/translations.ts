@@ -1,164 +1,117 @@
 import { LanguageCode } from '../types/iot';
 
-export const UI_TRANSLATIONS: Record<
-  LanguageCode,
-  {
-    navWorkbench: string;
-    navMarketplace: string;
-    navDiy: string;
-    navAcademy: string;
-    navCloud: string;
-    navHelp: string;
-    cartLabel: string;
-    graphicsHigh: string;
-    graphicsLite: string;
-    graphics2D: string;
-    graphicsLabel: string;
-    langToggleLabel: string;
-    tourStart: string;
-    reportBug: string;
-    runSim: string;
-    pauseSim: string;
-    stepSim: string;
-    resetSim: string;
-    clearBench: string;
-    compareBomVn: string;
-    addBomCart: string;
-    saveToCloud: string;
-    marketTitle: string;
-    marketSubtitle: string;
-    lastUpdatedLabel: string;
-    sourceLabel: string;
-    outOfStock: string;
-    inStockLabel: string;
-    substituteTitle: string;
-    useSubstitute: string;
-    counterfeitGuideTitle: string;
-    affiliateDisclosureTitle: string;
-    affiliateDisclosureBody: string;
-    offlineShopsTitle: string;
-    academyHeroTitle: string;
-    academyHeroSubtitle: string;
-    leveledPathTitle: string;
-    leveledPathSubtitle: string;
-    mechatronicsTrackTitle: string;
-    launchSimLab: string;
-    earnedBadgesTitle: string;
-    chapterQuizTitle: string;
-    labCheckPass: string;
-    labCheckPending: string;
-    submitLabBadge: string;
-    helpTitle: string;
-    helpSubtitle: string;
-  }
-> = {
-  en: {
-    navWorkbench: 'Workbench',
-    navMarketplace: 'Marketplace',
-    navDiy: 'DIY Blueprints',
-    navAcademy: 'Academy',
-    navCloud: 'Cloud Files',
-    navHelp: 'Help & FAQ',
-    cartLabel: 'Cart',
-    graphicsHigh: '3D High',
-    graphicsLite: '3D Lite',
-    graphics2D: '2D Mode',
-    graphicsLabel: 'Graphics',
-    langToggleLabel: 'EN / VI',
-    tourStart: 'Guided Tour',
-    reportBug: 'Report Bug',
-    runSim: 'Run Simulation',
-    pauseSim: 'Pause Simulation',
-    stepSim: 'Step',
-    resetSim: 'Reset',
-    clearBench: 'Clear Bench',
-    compareBomVn: 'Compare BOM Across VN Shops',
-    addBomCart: 'Add Circuit BOM to Cart',
-    saveToCloud: 'Save to Cloud',
-    marketTitle: 'Vietnam IoT Parts & Local Store Finder',
-    marketSubtitle:
-      'Compare verified VND prices across Shopee Mall and local Vietnamese electronics stores, inspect counterfeit warnings, check real-time stock, and auto-swap out-of-stock parts.',
-    lastUpdatedLabel: 'Last updated',
-    sourceLabel: 'Source',
-    outOfStock: 'Out of Stock',
-    inStockLabel: 'in stock',
-    substituteTitle: 'Recommended Drop-In / Pin-Safe Substitute',
-    useSubstitute: 'Add Substitute to Cart',
-    counterfeitGuideTitle: 'Counterfeit & Clone Verification Guide (ESP32, STM32, CH340 vs FT232)',
-    affiliateDisclosureTitle: 'Transparent Affiliate & Store Link Disclosure',
-    affiliateDisclosureBody:
-      'CircuitForge does not hide paid placements. External Shopee VN links may include partner referral parameters at zero extra cost to students; local store websites (Hshop, Nshop, Thế Giới IC, Minh Hà, 3M) are direct, non-monetized engineering links.',
-    offlineShopsTitle: 'Vietnam Offline Electronics Store Map & Directory',
-    academyHeroTitle: 'Structured Embedded & Mechatronics Academy',
-    academyHeroSubtitle:
-      'Progress step-by-step from Blinking LED to RTOS, MQTT IoT, and PID Mechatronics—run graded labs directly inside the circuit simulator and earn verifiable engineering badges.',
-    leveledPathTitle: 'Leveled Mastery Path (LED → IoT & Mechatronics)',
-    leveledPathSubtitle:
-      'Follow the 8-stage embedded & mechatronics progression or dive into any of the 6 university engineering majors below.',
-    mechatronicsTrackTitle: 'Mechatronics Specialization: PID, Encoders & Kinematics',
-    launchSimLab: 'Open Lab in Simulator',
-    earnedBadgesTitle: 'Engineering Badges Earned',
-    chapterQuizTitle: 'End-of-Chapter Mastery Quiz',
-    labCheckPass: 'Lab Verified — All Checks Passed',
-    labCheckPending: 'Lab Checks Pending — Wire & Run Simulation',
-    submitLabBadge: 'Claim Lab Completion & Badge',
-    helpTitle: 'Help Center, FAQ & Troubleshooting',
-    helpSubtitle:
-      'Answers for simulator electrical checks, 3D graphics tuning on laptops/phones, Vietnam store sourcing, bilingual terminology, and direct bug reporting.',
-  },
+const EN = {
+  navHome: "Home",
+  navMore: "More",
+  skipToContent: "Skip to content",
+  themeToggle: "Toggle dark mode",
+  loadingView: "Loading…",
+  navWorkbench: "Workbench",
+  navMarketplace: "Parts",
+  navDiy: "Projects",
+  navAcademy: "Academy",
+  navCloud: "Saved",
+  navHelp: "Help",
+  cartLabel: "Cart",
+  graphicsHigh: "3D full",
+  graphicsLite: "3D lite",
+  graphics2D: "2D",
+  graphicsLabel: "Graphics",
+  langToggleLabel: "EN / VI",
+  tourStart: "Take the tour",
+  reportBug: "Report a bug",
+  runSim: "Run",
+  pauseSim: "Pause",
+  stepSim: "Step",
+  resetSim: "Reset",
+  clearBench: "Clear bench",
+  compareBomVn: "Compare prices across VN shops",
+  addBomCart: "Add all parts to cart",
+  saveToCloud: "Save project",
+  marketTitle: "Parts and where to buy them in Vietnam",
+  marketSubtitle: "Compare VND prices between Shopee Mall and local electronics shops, check stock, spot clone chips, and swap in a pin-compatible part when something sells out.",
+  lastUpdatedLabel: "Updated",
+  sourceLabel: "Source",
+  outOfStock: "Out of stock",
+  inStockLabel: "in stock",
+  substituteTitle: "Pin-compatible substitute",
+  useSubstitute: "Add substitute to cart",
+  counterfeitGuideTitle: "How to spot clone chips (ESP32, STM32, CH340 vs FT232)",
+  affiliateDisclosureTitle: "How we make money from links",
+  affiliateDisclosureBody: "Some Shopee VN links carry a partner code; it never changes the price you pay. Links to local shop websites (Hshop, Nshop, Thế Giới IC, Minh Hà, 3M) are plain links with no commission.",
+  offlineShopsTitle: "Electronics shops you can walk into",
+  academyHeroTitle: "Learn embedded systems by building them",
+  academyHeroSubtitle: "Go from a blinking LED to RTOS, MQTT and PID motor control. Every stage ends with a lab you wire and run in the simulator, graded automatically.",
+  leveledPathTitle: "The 8-stage path",
+  leveledPathSubtitle: "Work through the stages in order, or jump straight to one of the six engineering majors below.",
+  mechatronicsTrackTitle: "Mechatronics: PID, encoders and kinematics",
+  launchSimLab: "Open lab in simulator",
+  earnedBadgesTitle: "Your badges",
+  chapterQuizTitle: "Chapter quiz",
+  labCheckPass: "All checks passed",
+  labCheckPending: "Not passing yet. Wire the circuit and run the simulation.",
+  submitLabBadge: "Claim your badge",
+  helpTitle: "Help and troubleshooting",
+  helpSubtitle: "Fixes for simulator errors, slow 3D on laptops and phones, buying parts in Vietnam, and terminology in both languages. Found a bug? Report it here.",
+};
+
+export type UiText = typeof EN;
+
+export const UI_TRANSLATIONS: Record<LanguageCode, UiText> = {
+  en: EN,
   vi: {
-    navWorkbench: 'Bàn Thí Nghiệm',
-    navMarketplace: 'Chợ Linh Kiện',
-    navDiy: 'Dự Án DIY',
-    navAcademy: 'Học Viện',
-    navCloud: 'Lưu Trữ Cloud',
-    navHelp: 'Hỏi Đáp & Hỗ Trợ',
-    cartLabel: 'Giỏ hàng',
-    graphicsHigh: '3D Cao',
-    graphicsLite: '3D Nhẹ',
-    graphics2D: 'Chế độ 2D',
-    graphicsLabel: 'Đồ họa',
-    langToggleLabel: 'VI / EN',
-    tourStart: 'Hướng dẫn nhanh',
-    reportBug: 'Báo lỗi',
-    runSim: 'Chạy Mô Phỏng',
-    pauseSim: 'Tạm Dừng',
-    stepSim: 'Chạy 1 Bước',
-    resetSim: 'Đặt Lại',
-    clearBench: 'Xóa Mạch',
-    compareBomVn: 'So Sánh Giá BOM Các Shop VN',
-    addBomCart: 'Thêm BOM Vào Giỏ',
-    saveToCloud: 'Lưu Lên Cloud',
-    marketTitle: 'Chợ Linh Kiện IoT Việt Nam & Bản Đồ Cửa Hàng',
-    marketSubtitle:
-      'So sánh giá VND cập nhật giữa Shopee Mall và các cửa hàng điện tử uy tín tại Việt Nam, xem cảnh báo hàng nhái (ESP32, STM32, CH340/FT232) và gợi ý linh kiện thay thế khi hết hàng.',
-    lastUpdatedLabel: 'Cập nhật',
-    sourceLabel: 'Nguồn giá',
-    outOfStock: 'Tạm hết hàng',
-    inStockLabel: 'sản phẩm có sẵn',
-    substituteTitle: 'Linh kiện thay thế tương thích gợi ý',
-    useSubstitute: 'Thêm linh kiện thay thế',
-    counterfeitGuideTitle: 'Cảnh Báo Hàng Nhái & Phân Biệt Chip (ESP32, STM32, CH340 vs FT232)',
-    affiliateDisclosureTitle: 'Công Khai Minh Bạch Liên Kết Tiếp Thị (Affiliate Disclosure)',
-    affiliateDisclosureBody:
-      'CircuitForge không ẩn quảng cáo trả phí. Một số liên kết Shopee VN có thể gắn mã đối tác mà không làm tăng giá mua của sinh viên; các liên kết đến website cửa hàng (Hshop, Nshop, Thế Giới IC, Minh Hà, 3M) là liên kết kỹ thuật trực tiếp, không thu hoa hồng.',
-    offlineShopsTitle: 'Bản Đồ Cửa Hàng Linh Kiện Điện Tử Tại Việt Nam',
-    academyHeroTitle: 'Học Viện Hệ Thống Nhúng & Cơ Điện Tử (Bilingual)',
-    academyHeroSubtitle:
-      'Lộ trình học từ cơ bản đến chuyên sâu: LED → Cảm biến → Động cơ → Giao tiếp I2C/SPI/UART → Ngắt/Timer → RTOS → IoT MQTT & Cơ điện tử PID/Encoder, thực hành chấm điểm tự động ngay trên trình mô phỏng.',
-    leveledPathTitle: 'Lộ Trình Chuẩn Hóa 8 Cấp Độ (LED → IoT & Cơ Điện Tử)',
-    leveledPathSubtitle:
-      'Học tuần tự theo 8 cấp độ hoặc chọn trực tiếp 1 trong 6 chuyên ngành kỹ thuật đại học bên dưới.',
-    mechatronicsTrackTitle: 'Chuyên Đề Cơ Điện Tử: PID Động Cơ, Encoder & Điều Khiển Vị Trí',
-    launchSimLab: 'Mở Bài Lab Trong Mô Phỏng',
-    earnedBadgesTitle: 'Huy Hiệu Kỹ Thuật Đã Đạt',
-    chapterQuizTitle: 'Bài Kiểm Tra Cuối Chương',
-    labCheckPass: 'Đạt Yêu Cầu Bài Lab — Đã Kiểm Tra Tự Động',
-    labCheckPending: 'Chưa Đạt Bài Lab — Nối Dây & Chạy Mô Phỏng',
-    submitLabBadge: 'Xác Nhận Hoàn Thành & Nhận Huy Hiệu',
-    helpTitle: 'Trung Tâm Trợ Giúp, FAQ & Báo Lỗi',
-    helpSubtitle:
-      'Giải đáp về kiểm tra an toàn mạch (ERC), chế độ đồ họa nhẹ cho laptop/điện thoại yếu, mua linh kiện tại Việt Nam, thuật ngữ song ngữ Anh–Việt và kênh báo lỗi trực tiếp.',
+    navHome: "Tổng quan",
+    navMore: "Thêm",
+    skipToContent: "Bỏ qua đến nội dung chính",
+    themeToggle: "Bật/tắt giao diện tối",
+    loadingView: "Đang tải…",
+    navWorkbench: "Bàn thí nghiệm",
+    navMarketplace: "Linh kiện",
+    navDiy: "Dự án mẫu",
+    navAcademy: "Học viện",
+    navCloud: "Đã lưu",
+    navHelp: "Trợ giúp",
+    cartLabel: "Giỏ hàng",
+    graphicsHigh: "3D đầy đủ",
+    graphicsLite: "3D nhẹ",
+    graphics2D: "2D",
+    graphicsLabel: "Đồ họa",
+    langToggleLabel: "VI / EN",
+    tourStart: "Xem hướng dẫn",
+    reportBug: "Báo lỗi",
+    runSim: "Chạy",
+    pauseSim: "Tạm dừng",
+    stepSim: "Từng bước",
+    resetSim: "Đặt lại",
+    clearBench: "Xóa mạch",
+    compareBomVn: "So giá ở các shop VN",
+    addBomCart: "Thêm cả bộ vào giỏ",
+    saveToCloud: "Lưu dự án",
+    marketTitle: "Linh kiện và nơi mua tại Việt Nam",
+    marketSubtitle: "So giá VND giữa Shopee Mall và các shop điện tử trong nước, xem tồn kho, nhận biết chip nhái, và đổi sang linh kiện cùng chân khi hết hàng.",
+    lastUpdatedLabel: "Cập nhật",
+    sourceLabel: "Nguồn",
+    outOfStock: "Hết hàng",
+    inStockLabel: "còn hàng",
+    substituteTitle: "Linh kiện thay thế cùng chân",
+    useSubstitute: "Thêm linh kiện thay thế",
+    counterfeitGuideTitle: "Cách nhận biết chip nhái (ESP32, STM32, CH340 và FT232)",
+    affiliateDisclosureTitle: "Chúng tôi kiếm tiền từ liên kết thế nào",
+    affiliateDisclosureBody: "Một số liên kết Shopee VN có gắn mã đối tác nhưng không làm giá bạn trả cao hơn. Liên kết đến website shop trong nước (Hshop, Nshop, Thế Giới IC, Minh Hà, 3M) là liên kết thường, không có hoa hồng.",
+    offlineShopsTitle: "Cửa hàng linh kiện bạn có thể ghé trực tiếp",
+    academyHeroTitle: "Học hệ thống nhúng bằng cách tự làm",
+    academyHeroSubtitle: "Đi từ nháy LED đến RTOS, MQTT và điều khiển động cơ PID. Mỗi chặng kết thúc bằng một bài lab bạn tự nối dây và chạy trong trình mô phỏng, được chấm điểm tự động.",
+    leveledPathTitle: "Lộ trình 8 chặng",
+    leveledPathSubtitle: "Học lần lượt từng chặng, hoặc chọn thẳng một trong sáu chuyên ngành bên dưới.",
+    mechatronicsTrackTitle: "Cơ điện tử: PID, encoder và động học",
+    launchSimLab: "Mở bài lab trong mô phỏng",
+    earnedBadgesTitle: "Huy hiệu của bạn",
+    chapterQuizTitle: "Bài kiểm tra cuối chương",
+    labCheckPass: "Đã đạt mọi tiêu chí",
+    labCheckPending: "Chưa đạt. Hãy nối dây và chạy mô phỏng.",
+    submitLabBadge: "Nhận huy hiệu",
+    helpTitle: "Trợ giúp và xử lý sự cố",
+    helpSubtitle: "Cách xử lý lỗi mô phỏng, 3D chạy chậm trên laptop hoặc điện thoại, mua linh kiện tại Việt Nam, và thuật ngữ song ngữ. Gặp lỗi? Báo cho chúng tôi tại đây.",
   },
 };
 

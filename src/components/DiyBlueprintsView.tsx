@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Cpu, ExternalLink, Play, ShoppingBag, Youtube } from 'lucide-react';
+import heroWorkbenchImg from '../assets/images/hero_workbench_hardware_1795428174912.jpg';
 import { HARDWARE_COMPONENTS } from '../data/components';
 import { DIY_BLUEPRINTS } from '../data/diyProjects';
 import { MICROCONTROLLERS } from '../data/mcus';
 import { getVietnamListing } from '../data/vietnamMarket';
-import { CartItem, DiyBlueprint, DiyDifficulty } from '../types/iot';
+import { CartItem, DiyBlueprint, DiyDifficulty, LanguageCode } from '../types/iot';
 import { formatVnd, usdToVnd } from '../utils/projectHelpers';
 import { CodeBlock } from './CodeBlock';
 
 interface DiyBlueprintsViewProps {
+  language?: LanguageCode;
   onLoadBlueprintInWorkbench: (blueprint: DiyBlueprint) => void;
   onBuyProjectParts: (items: CartItem[]) => void;
 }
@@ -16,6 +18,7 @@ interface DiyBlueprintsViewProps {
 const DIFFICULTIES: ('All' | DiyDifficulty)[] = ['All', 'Essential', 'Easy', 'Intermediate', 'Hard'];
 
 export function DiyBlueprintsView({
+  language = 'en',
   onLoadBlueprintInWorkbench,
   onBuyProjectParts,
 }: DiyBlueprintsViewProps) {
@@ -114,22 +117,21 @@ export function DiyBlueprintsView({
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 space-y-6 animate-cf-enter">
       {/* Header & Difficulty Filter Bar */}
-      <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+      <section className="pt-2 pb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <div className="text-[11px] font-mono text-cyan-700 dark:text-cyan-400">
-                LAB_BLUEPRINTS · ESSENTIAL TO HARD · VIDEO GUIDES &amp; ITEMIZED BOM
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
-                DIY Engineering Blueprints
+              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-white">
+                {language === 'vi' ? 'Dự án mẫu' : 'Projects'}
               </h1>
               <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                Browse {DIY_BLUEPRINTS.length} practical hardware builds sorted progressively from Essential to Hard. Watch the YouTube build walkthrough, review the itemized BOM, or launch the pre-wired circuit straight into the 3D simulator.
+                {language === 'vi'
+                  ? `${DIY_BLUEPRINTS.length} dự án phần cứng xếp từ nhập môn đến khó. Mỗi dự án có video hướng dẫn, danh sách linh kiện kèm giá, và mạch nối sẵn để mở thẳng trên bàn thí nghiệm.`
+                  : `${DIY_BLUEPRINTS.length} hardware builds ordered from first steps to hard. Each one has a video walkthrough, a priced parts list, and a pre-wired circuit you can open on the workbench.`}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-[#081020] border border-slate-200 dark:border-slate-800 rounded-lg self-start">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-[#0a0e26] border border-slate-200 dark:border-slate-800 rounded-lg self-start">
               {DIFFICULTIES.map((diff) => (
                 <button
                   key={diff}
@@ -147,13 +149,14 @@ export function DiyBlueprintsView({
             </div>
           </div>
 
-          <div className="lg:col-span-5 min-h-[210px] bg-slate-100 dark:bg-[#081020] border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-5 relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-[#0a0e26]">
             <img
-              src="/src/assets/images/hero_workbench_hardware_1795428174912.jpg"
+              src={heroWorkbenchImg}
               alt="Arduino UNO R3, ESP32, Raspberry Pi, OLED, and ultrasonic sensor wired on an engineering mat"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
+            <div className="rail-stripe absolute inset-x-0 bottom-3 mx-3 bg-white/85 dark:bg-[#0a0e26]/80 rounded-sm" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -163,7 +166,7 @@ export function DiyBlueprintsView({
         <aside
           data-testid="diy-list-column"
           aria-label="DIY blueprint list"
-          className="lg:col-span-4 lg:h-[calc(100vh-12.5rem)] lg:overflow-y-auto rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] divide-y divide-slate-100 dark:divide-slate-800 shadow-xs"
+          className="lg:col-span-4 lg:h-[calc(100vh-12.5rem)] lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] divide-y divide-slate-100 dark:divide-slate-800"
         >
           {filtered.map((bp) => {
             const selected = bp.id === activeBlueprint.id;
@@ -178,8 +181,8 @@ export function DiyBlueprintsView({
                 }}
                 className={`w-full text-left p-4 transition-colors ${
                   selected
-                    ? 'bg-cyan-50/80 dark:bg-[#132642]'
-                    : 'hover:bg-slate-50 dark:hover:bg-[#111F36]'
+                    ? 'bg-cyan-50/80 dark:bg-[#1b2350]'
+                    : 'hover:bg-slate-50 dark:hover:bg-[#182050]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -216,7 +219,7 @@ export function DiyBlueprintsView({
         <main
           ref={detailColumnRef}
           data-testid="diy-detail-column"
-          className="lg:col-span-8 lg:h-[calc(100vh-12.5rem)] lg:overflow-y-auto rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-6 shadow-xs"
+          className="lg:col-span-8 lg:h-[calc(100vh-12.5rem)] lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-6"
         >
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
             <div className="space-y-1.5">
@@ -247,7 +250,7 @@ export function DiyBlueprintsView({
               <button
                 type="button"
                 onClick={handleBuyAll}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0B162C] dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0e1431] dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap"
               >
                 {boughtId === activeBlueprint.id ? (
                   <>
@@ -309,7 +312,7 @@ export function DiyBlueprintsView({
 
             <div className="rounded-lg border border-slate-200 dark:border-slate-800 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-[#081020] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-mono">
+                <thead className="bg-slate-50 dark:bg-[#0a0e26] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-mono">
                   <tr>
                     <th className="py-2 px-3 font-medium">SKU</th>
                     <th className="py-2 px-3 font-medium">Part Name</th>
@@ -320,7 +323,7 @@ export function DiyBlueprintsView({
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {activePartsList.map((part) => (
-                    <tr key={part.id} className="hover:bg-slate-50 dark:hover:bg-[#132238]/60">
+                    <tr key={part.id} className="hover:bg-slate-50 dark:hover:bg-[#19214a]/60">
                       <td className="py-2 px-3 font-mono text-slate-500 dark:text-slate-400">{part.sku}</td>
                       <td className="py-2 px-3 font-medium text-slate-900 dark:text-slate-100">{part.name}</td>
                       <td className="py-2 px-3 text-right font-mono tabular-nums">{part.quantity}</td>
@@ -348,7 +351,7 @@ export function DiyBlueprintsView({
                 {activeBlueprint.steps.map((step, i) => (
                   <li
                     key={i}
-                    className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-3 space-y-1"
+                    className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-3 space-y-1"
                   >
                     <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                       {step.title}
@@ -363,7 +366,7 @@ export function DiyBlueprintsView({
               <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
                 Pinout Connections &amp; Starter Firmware
               </h3>
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-3 space-y-1.5">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-3 space-y-1.5">
                 {activeBlueprint.wiringNotes.map((note, i) => (
                   <div
                     key={i}

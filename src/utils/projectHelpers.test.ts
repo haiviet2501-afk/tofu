@@ -273,6 +273,10 @@ test('hash routing parseHashRoute / formatHashRoute round-trips deep links accur
   });
   assert.equal(formatHashRoute('marketplace', 'offline-shops-vn'), '#offline-shops-vn');
   assert.equal(formatHashRoute('diy'), '#diy-blueprints');
+  assert.deepEqual(parseHashRoute(''), { tab: 'home' });
+  assert.deepEqual(parseHashRoute('#workbench'), { tab: 'workbench' });
+  assert.deepEqual(parseHashRoute('#unknown-page'), { tab: 'home' });
+  assert.equal(formatHashRoute('home'), '#home');
 });
 
 test('compareBomAcrossShops compares VND prices across 6 VN stores and flags L298N substitute', () => {

@@ -50,7 +50,7 @@ export function ComponentIconSvg({ behavior, kind = 'component', className = 'w-
         <svg viewBox="0 0 160 110" className={className} aria-hidden="true">
           <rect x="28" y="18" width="104" height="74" rx="5" fill="#1e3a8a" stroke="#1e40af" strokeWidth="2" />
           <rect x="36" y="30" width="88" height="48" rx="2" fill="#020617" stroke="#334155" strokeWidth="1.5" />
-          <line x1="44" y1="44" x2="96" y2="44" stroke="#38bdf8" strokeWidth="2.5" />
+          <line x1="44" y1="44" x2="96" y2="44" stroke="#7d95ff" strokeWidth="2.5" />
           <line x1="44" y1="54" x2="112" y2="54" stroke="#94a3b8" strokeWidth="2" />
           <line x1="44" y1="64" x2="82" y2="64" stroke="#94a3b8" strokeWidth="2" />
         </svg>
@@ -71,7 +71,7 @@ export function ComponentIconSvg({ behavior, kind = 'component', className = 'w-
         <svg viewBox="0 0 160 110" className={className} aria-hidden="true">
           <rect x="34" y="24" width="92" height="66" rx="5" fill="#0f172a" stroke="#334155" strokeWidth="2" />
           <rect x="52" y="38" width="48" height="38" rx="2" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
-          <path d="M112 36 L112 20 M106 24 Q112 16 118 24" stroke="#38bdf8" strokeWidth="2.5" fill="none" />
+          <path d="M112 36 L112 20 M106 24 Q112 16 118 24" stroke="#7d95ff" strokeWidth="2.5" fill="none" />
           <circle cx="112" cy="39" r="3" fill="#fbbf24" />
         </svg>
       );

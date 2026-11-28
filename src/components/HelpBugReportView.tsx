@@ -152,12 +152,9 @@ export function HelpBugReportView({
   return (
     <div id="help-faq" className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 space-y-8 animate-cf-enter">
       {/* Header & Quick Performance / Tour Controls */}
-      <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 sm:p-8 shadow-xs space-y-5">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 sm:p-8 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-              SUPPORT_CENTER · FAQ · ONBOARDING · BUG CHANNEL
-            </div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
               {t.helpTitle}
             </h1>
@@ -170,13 +167,13 @@ export function HelpBugReportView({
             <button
               type="button"
               onClick={onStartTour}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-white bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-white bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg transition-colors"
             >
               <Compass className="w-4 h-4" aria-hidden="true" />
               <span>{t.tourStart}</span>
             </button>
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-[#081020] text-xs">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-[#0a0e26] text-xs">
               {(['high', 'lightweight', '2d'] as const).map((mode) => (
                 <button
                   key={mode}
@@ -184,7 +181,7 @@ export function HelpBugReportView({
                   onClick={() => onChangeGraphicsMode(mode)}
                   className={`px-2.5 py-1.5 rounded-md font-mono text-[11px] transition-colors ${
                     graphicsMode === mode
-                      ? 'bg-white dark:bg-cyan-600 text-slate-900 dark:text-white font-semibold shadow-xs'
+                      ? 'bg-white dark:bg-cyan-600 text-slate-900 dark:text-white font-semibold'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -198,7 +195,7 @@ export function HelpBugReportView({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Searchable FAQ Accordion */}
-        <section className="lg:col-span-7 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-4 shadow-xs">
+        <section className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
@@ -218,7 +215,7 @@ export function HelpBugReportView({
                 value={faqSearch}
                 onChange={(e) => setFaqSearch(e.target.value)}
                 placeholder={language === 'vi' ? 'Tìm ERC, 3D, STM32...' : 'Search ERC, 3D, STM32...'}
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
               />
             </div>
           </div>
@@ -227,15 +224,15 @@ export function HelpBugReportView({
             {visibleFaqs.map((item) => {
               const isOpen = openFaqId === item.id;
               return (
-                <div key={item.id} className="bg-white dark:bg-[#0D1829]">
+                <div key={item.id} className="bg-white dark:bg-[#121940]">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
-                    className="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-[#111F36] transition-colors"
+                    className="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-[#182050] transition-colors"
                   >
                     <div>
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                      <div className="text-xs font-medium text-cyan-700 dark:text-cyan-400">
                         {item.tag}
                       </div>
                       <div className="text-sm font-display font-semibold text-slate-900 dark:text-white mt-0.5">
@@ -249,7 +246,7 @@ export function HelpBugReportView({
                     )}
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/70 dark:bg-[#081020]">
+                    <div className="px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/70 dark:bg-[#0a0e26]">
                       {language === 'vi' ? item.aVi : item.aEn}
                     </div>
                   )}
@@ -262,7 +259,7 @@ export function HelpBugReportView({
         {/* Right: Bug Report Channel */}
         <section
           id="bug-report"
-          className="lg:col-span-5 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-4 shadow-xs"
+          className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-4"
         >
           <div className="space-y-1">
             <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
@@ -312,7 +309,7 @@ export function HelpBugReportView({
                     ? 'VD: Chân PWM GPIO14 ESP32-S3 không cập nhật'
                     : 'e.g., ESP32-S3 GPIO14 PWM reading freezes after step'
                 }
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
               />
             </div>
 
@@ -325,7 +322,7 @@ export function HelpBugReportView({
                   id="bug-cat"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as typeof category)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg"
                 >
                   <option value="Simulator">Simulator</option>
                   <option value="Marketplace">Marketplace</option>
@@ -342,7 +339,7 @@ export function HelpBugReportView({
                   id="bug-sev"
                   value={severity}
                   onChange={(e) => setSeverity(e.target.value as typeof severity)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg"
                 >
                   <option value="Low">Low</option>
                   <option value="Medium">Medium</option>
@@ -366,7 +363,7 @@ export function HelpBugReportView({
                     ? 'Mô tả thiết bị, bo mạch và thao tác gây lỗi...'
                     : 'Board selected, browser/phone model, and steps to trigger...'
                 }
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
               />
             </div>
 
@@ -380,14 +377,14 @@ export function HelpBugReportView({
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="student@university.edu.vn"
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 font-medium text-white bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 disabled:opacity-60 rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 font-medium text-white bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 disabled:opacity-60 rounded-lg transition-colors"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
@@ -404,14 +401,14 @@ export function HelpBugReportView({
 
           {recentReports.length > 0 && (
             <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {language === 'vi' ? 'Báo cáo gần đây' : 'Recent Filed Reports'}
               </div>
               <div className="space-y-1.5">
                 {recentReports.map((r) => (
                   <div
                     key={r.id}
-                    className="rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] px-3 py-2 text-[11px] flex items-center justify-between gap-2"
+                    className="rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] px-3 py-2 text-[11px] flex items-center justify-between gap-2"
                   >
                     <span className="font-medium text-slate-800 dark:text-slate-200 truncate">
                       {r.id} · {r.title}

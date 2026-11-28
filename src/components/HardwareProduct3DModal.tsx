@@ -231,9 +231,9 @@ export function HardwareProduct3DModal({ product, onClose }: HardwareProduct3DMo
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1829] overflow-hidden shadow-2xl"
+        className="w-full max-w-2xl rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#121940] overflow-hidden shadow-2xl"
       >
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="text-[11px] font-mono text-cyan-700 dark:text-cyan-400">
               INTERACTIVE 3D HARDWARE INSPECTOR · {product.sku}
@@ -256,9 +256,9 @@ export function HardwareProduct3DModal({ product, onClose }: HardwareProduct3DMo
           </button>
         </div>
 
-        <div ref={mountRef} className="w-full h-[360px] bg-[#091529] cursor-grab active:cursor-grabbing" />
+        <div ref={mountRef} className="w-full h-[360px] bg-[#0c1230] cursor-grab active:cursor-grabbing" />
 
-        <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
             <Box className="w-4 h-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
             <span>Drag to rotate 360° · Scroll to zoom pinout &amp; PCB footprint</span>
@@ -271,7 +271,7 @@ export function HardwareProduct3DModal({ product, onClose }: HardwareProduct3DMo
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 font-mono rounded-lg border ${
                 autoRotate
                   ? 'bg-cyan-600 text-white border-cyan-600'
-                  : 'bg-white dark:bg-[#111F36] text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                  : 'bg-white dark:bg-[#182050] text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />

@@ -51,14 +51,14 @@ export function CodeBlock({
   }
 
   return (
-    <div className="rounded-lg border border-slate-300 dark:border-slate-700/80 bg-[#0B1324] overflow-hidden shadow-xs">
-      <div className="px-3.5 py-2 bg-[#111C33] border-b border-slate-700/80 flex items-center justify-between gap-3">
+    <div className="rounded-lg border border-slate-300 dark:border-slate-700/80 bg-[#0c122e] overflow-hidden">
+      <div className="px-3.5 py-2 bg-[#141b40] border-b border-slate-700/80 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <FileCode2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
           <span className="text-[11px] font-mono text-slate-200 truncate">
             {filename ?? `snippet.${language.toLowerCase()}`}
           </span>
-          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider shrink-0">
+          <span className="text-xs font-medium text-slate-400 shrink-0">
             · {language} · {lines.length}L
           </span>
         </div>

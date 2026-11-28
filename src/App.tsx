@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { OnboardingTourModal } from './components/OnboardingTourModal';
-import { TopBar } from './components/TopBar';
-import { WorkbenchView } from './components/WorkbenchView';
+import { HomeView } from './components/HomeView';
+import { BrandMark, TopBar } from './components/TopBar';
 import { HARDWARE_COMPONENTS } from './data/components';
 import { DIY_BLUEPRINTS } from './data/diyProjects';
 import { MICROCONTROLLERS } from './data/mcus';
@@ -26,6 +26,9 @@ import {
   parseHashRoute,
 } from './utils/projectHelpers';
 
+const LazyWorkbenchView = lazy(() =>
+  import('./components/WorkbenchView').then((m) => ({ default: m.WorkbenchView }))
+);
 const LazyMarketplaceView = lazy(() =>
   import('./components/MarketplaceView').then((m) => ({ default: m.MarketplaceView }))
 );
@@ -52,10 +55,12 @@ export default function App() {
 
   const [language, setLanguage] = useState<LanguageCode>(() => {
     try {
-      return localStorage.getItem('cf_lang') === 'vi' ? 'vi' : 'en';
+      const saved = localStorage.getItem('cf_lang');
+      if (saved === 'vi' || saved === 'en') return saved;
     } catch {
-      return 'en';
+      // Ignore storage errors
     }
+    return typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
   });
 
   useEffect(() => {
@@ -64,6 +69,7 @@ export default function App() {
     } catch {
       // Ignore storage errors
     }
+    document.documentElement.lang = language;
   }, [language]);
 
   const [graphicsMode, setGraphicsMode] = useState<GraphicsQualityMode>(() => {
@@ -125,7 +131,9 @@ export default function App() {
   // Persistent Dark Mode State
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('cf_theme') === 'dark';
+      const saved = localStorage.getItem('cf_theme');
+      if (saved) return saved === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
     } catch {
       return false;
     }
@@ -511,6 +519,19 @@ export default function App() {
   const cartItemCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
   const t = getUiText(language);
 
+  useEffect(() => {
+    const names: Record<AppTab, string> = {
+      home: language === 'vi' ? 'Bàn thí nghiệm IoT trực tuyến' : 'Online IoT workbench',
+      workbench: t.navWorkbench,
+      marketplace: t.navMarketplace,
+      diy: t.navDiy,
+      academy: t.navAcademy,
+      cloud: t.navCloud,
+      help: t.navHelp,
+    };
+    document.title = `${names[activeTab]} — CircuitForge Studio`;
+  }, [activeTab, language, t]);
+
   return (
     <div className="min-h-screen flex flex-col text-slate-900 dark:text-slate-100">
       <TopBar
@@ -527,9 +548,25 @@ export default function App() {
         onStartTour={() => setTourOpen(true)}
       />
 
-      <main className="flex-1">
-        {activeTab === 'workbench' && (
-          <WorkbenchView
+      <main id="main-content" tabIndex={-1} className="flex-1 pb-20 lg:pb-0 focus:outline-none">
+        {activeTab === 'home' && (
+          <HomeView
+            language={language}
+            onNavigate={navigateTo}
+            onLoadBlueprint={handleLoadBlueprintInWorkbench}
+          />
+        )}
+
+        <Suspense
+          fallback={
+            <div role="status" className="max-w-[1440px] mx-auto px-6 py-24 flex items-center justify-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+              <span className="w-4 h-4 rounded-full border-2 border-slate-300 border-t-cyan-600 animate-spin" aria-hidden="true" />
+              {t.loadingView}
+            </div>
+          }
+        >
+          {activeTab === 'workbench' && (
+          <LazyWorkbenchView
             selectedMcuId={selectedMcuId}
             placedComponents={placedComponents}
             wires={wires}
@@ -557,15 +594,6 @@ export default function App() {
           />
         )}
 
-        <Suspense
-          fallback={
-            activeTab !== 'workbench' ? (
-              <div className="max-w-[1440px] mx-auto px-6 py-16 text-center text-xs font-mono text-slate-500">
-                Loading Engineering Workspace...
-              </div>
-            ) : null
-          }
-        >
           {activeTab === 'marketplace' && (
             <LazyMarketplaceView
               language={language}
@@ -577,6 +605,7 @@ export default function App() {
 
           {activeTab === 'diy' && (
             <LazyDiyBlueprintsView
+              language={language}
               onLoadBlueprintInWorkbench={handleLoadBlueprintInWorkbench}
               onBuyProjectParts={handleAddMultipleToCart}
             />
@@ -598,6 +627,7 @@ export default function App() {
 
           {activeTab === 'cloud' && (
             <LazyCloudStorageView
+              language={language}
               projects={cloudProjects}
               loading={cloudLoading}
               loadError={cloudError}
@@ -620,53 +650,41 @@ export default function App() {
         </Suspense>
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B162C] mt-12">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <span className="font-mono">
-            CIRCUITFORGE STUDIO · REV 2.5 · IOT &amp; MECHATRONICS LAB · BILINGUAL EN/VI
-          </span>
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => navigateTo('workbench')}
-              className="hover:text-slate-900 dark:hover:text-cyan-300 transition-colors"
-            >
-              {t.navWorkbench}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('marketplace', 'offline-shops-vn')}
-              className="hover:text-slate-900 dark:hover:text-cyan-300 transition-colors"
-            >
-              VN Offline Shops
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('academy', 'mechatronics-track')}
-              className="hover:text-slate-900 dark:hover:text-cyan-300 transition-colors"
-            >
-              Mechatronics
-            </button>
-            <a
-              href="/courses"
-              className="hover:text-slate-900 dark:hover:text-cyan-300 transition-colors"
-            >
-              Course Index
-            </a>
-            <a
-              href="/blueprints"
-              className="hover:text-slate-900 dark:hover:text-cyan-300 transition-colors"
-            >
-              Blueprints Index
-            </a>
-            <button
-              type="button"
-              onClick={() => navigateTo('help', 'help-faq')}
-              className="hover:text-slate-900 dark:hover:text-cyan-300 transition-colors"
-            >
-              {t.navHelp}
-            </button>
+      <footer className="mt-16 bg-white dark:bg-[#0e1431]">
+        <div className="rail-stripe" aria-hidden="true" />
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 pb-28 lg:pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 text-sm">
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="w-6 h-6" />
+              <span className="font-display font-bold text-lg text-slate-900 dark:text-white">CircuitForge Studio</span>
+            </div>
+            <p className="text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
+              {language === 'vi'
+                ? 'Bàn thí nghiệm IoT trực tuyến cho sinh viên và người tự làm phần cứng tại Việt Nam.'
+                : 'An online IoT workbench for students and hardware makers in Vietnam.'}
+            </p>
           </div>
+          <nav aria-label="Footer" className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6">
+            <div className="space-y-2">
+              <div className="font-semibold text-slate-900 dark:text-white">{language === 'vi' ? 'Làm mạch' : 'Build'}</div>
+              <button type="button" onClick={() => navigateTo('workbench')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.navWorkbench}</button>
+              <button type="button" onClick={() => navigateTo('diy')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.navDiy}</button>
+              <button type="button" onClick={() => navigateTo('cloud')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.navCloud}</button>
+            </div>
+            <div className="space-y-2">
+              <div className="font-semibold text-slate-900 dark:text-white">{language === 'vi' ? 'Học' : 'Learn'}</div>
+              <button type="button" onClick={() => navigateTo('academy', 'leveled-path')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.leveledPathTitle}</button>
+              <button type="button" onClick={() => navigateTo('academy', 'mechatronics-track')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{language === 'vi' ? 'Cơ điện tử' : 'Mechatronics'}</button>
+              <a href="/courses" className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{language === 'vi' ? 'Danh mục khóa học' : 'Course index'}</a>
+              <a href="/blueprints" className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{language === 'vi' ? 'Danh mục dự án' : 'Project index'}</a>
+            </div>
+            <div className="space-y-2">
+              <div className="font-semibold text-slate-900 dark:text-white">{language === 'vi' ? 'Mua và hỗ trợ' : 'Buy and support'}</div>
+              <button type="button" onClick={() => navigateTo('marketplace', 'offline-shops-vn')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.offlineShopsTitle}</button>
+              <button type="button" onClick={() => navigateTo('help', 'help-faq')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.navHelp}</button>
+              <button type="button" onClick={() => navigateTo('help', 'bug-report')} className="block text-left text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300">{t.reportBug}</button>
+            </div>
+          </nav>
         </div>
       </footer>
 

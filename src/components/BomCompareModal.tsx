@@ -89,14 +89,12 @@ export function BomCompareModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[88vh] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1829] shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-4xl max-h-[88vh] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#121940] shadow-2xl flex flex-col overflow-hidden"
       >
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-              {language === 'vi'
-                ? `SO SÁNH BOM TẠI CỬA HÀNG VN · CẬP NHẬT ${MARKET_LAST_UPDATED}`
-                : `VIETNAM BOM CROSS-SHOP COMPARISON · UPDATED ${MARKET_LAST_UPDATED}`}
+            <div className="text-xs text-slate-500 dark:text-slate-400">
+              {language === 'vi' ? `Giá cập nhật ngày ${MARKET_LAST_UPDATED}` : `Prices as of ${MARKET_LAST_UPDATED}`}
             </div>
             <h2
               id="bom-compare-title"
@@ -154,7 +152,7 @@ export function BomCompareModal({
           {/* Cross-shop comparison table */}
           <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-[#081020] border-b border-slate-200 dark:border-slate-800 font-mono text-slate-600 dark:text-slate-400">
+              <thead className="bg-slate-50 dark:bg-[#0a0e26] border-b border-slate-200 dark:border-slate-800 font-mono text-slate-600 dark:text-slate-400">
                 <tr>
                   <th className="py-2.5 px-4 font-medium">
                     {language === 'vi' ? 'Cửa hàng' : 'Supplier Shop'}
@@ -175,7 +173,7 @@ export function BomCompareModal({
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {shopRows.map((row) => (
-                  <tr key={row.shopId} className="hover:bg-slate-50 dark:hover:bg-[#132238]/60">
+                  <tr key={row.shopId} className="hover:bg-slate-50 dark:hover:bg-[#19214a]/60">
                     <td className="py-3 px-4 font-medium text-slate-900 dark:text-white">
                       <div className="flex items-center gap-2">
                         <Store className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
@@ -221,7 +219,7 @@ export function BomCompareModal({
                         <button
                           type="button"
                           onClick={() => handleBuyAtShop(row.shopId)}
-                          className="px-2.5 py-1 text-[11px] font-medium text-white bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded"
+                          className="px-2.5 py-1 text-[11px] font-medium text-white bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded"
                         >
                           {language === 'vi' ? 'Chọn shop' : 'Select'}
                         </button>
@@ -236,7 +234,7 @@ export function BomCompareModal({
           {/* Line Item Stock & Automatic Substitute Suggestions */}
           {bestShop && (
             <div className="space-y-2.5">
-              <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-700 dark:text-slate-300">
+              <h3 className="text-sm font-display font-semibold text-slate-700 dark:text-slate-300">
                 {language === 'vi'
                   ? 'Chi tiết từng linh kiện & thay thế khi hết hàng'
                   : 'Line-Item Breakdown & Out-of-Stock Substitutes'}

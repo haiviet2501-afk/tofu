@@ -17,6 +17,7 @@ import {
   ShoppingBag,
   Star,
 } from 'lucide-react';
+import heroBoardsImg from '../assets/images/product_mcu_boards_1795428175052.jpg';
 import { HARDWARE_COMPONENTS } from '../data/components';
 import { MICROCONTROLLERS } from '../data/mcus';
 import {
@@ -183,59 +184,59 @@ export function MarketplaceView({
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 space-y-8 animate-cf-enter">
       {/* Vietnam Hardware Procurement Hero */}
-      <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center space-y-4">
-            <div className="text-[11px] font-mono text-cyan-700 dark:text-cyan-400">
-              VIETNAM_HARDWARE_MARKET · VND PRICING · SHOPEE MALL &amp; LOCAL LAB SHOPS
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+      <section className="pt-2 pb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-4">
+            <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-white">
               {t.marketTitle}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
               {t.marketSubtitle}
             </p>
-            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-              {t.lastUpdatedLabel}: {MARKET_LAST_UPDATED} · 6 VN stores verified (TP.HCM · Hà Nội · Đà Nẵng)
+            <div className="text-sm text-slate-500 dark:text-slate-400">
+              {language === 'vi'
+                ? `Giá cập nhật ngày ${MARKET_LAST_UPDATED}, đối chiếu tại 6 cửa hàng ở TP.HCM, Hà Nội và Đà Nẵng.`
+                : `Prices checked ${MARKET_LAST_UPDATED} at 6 shops in Ho Chi Minh City, Hanoi and Da Nang.`}
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => setFilter('Microcontrollers')}
-                className="px-4 py-2 text-xs font-medium text-white bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-medium text-white bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg transition-colors"
               >
-                {language === 'vi' ? 'Xem Vi Điều Khiển' : 'Browse Microcontrollers'}
+                {language === 'vi' ? 'Xem vi điều khiển' : 'Browse boards'}
               </button>
               <a
                 href="#offline-shops-vn"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-[#132238] border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-[#1A2F4D] rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-[#19214a] border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-[#232d60] rounded-lg transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" aria-hidden="true" />
-                <span>{language === 'vi' ? 'Cửa Hàng Gần Bạn' : 'Offline Shops Near You'}</span>
+                <span>{language === 'vi' ? 'Cửa hàng gần bạn' : 'Shops near you'}</span>
               </a>
               <a
                 href="#counterfeit-guide"
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 rounded-lg transition-colors"
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                <span>{language === 'vi' ? 'Cảnh Báo Hàng Nhái' : 'Clone & Counterfeit Guide'}</span>
+                <span>{language === 'vi' ? 'Nhận biết hàng nhái' : 'Spot clone chips'}</span>
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative bg-slate-100 dark:bg-[#081020] min-h-[240px] border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-[#0a0e26]">
             <img
-              src="/src/assets/images/product_mcu_boards_1795428175052.jpg"
+              src={heroBoardsImg}
               alt="Arduino UNO R3, ESP32, and Raspberry Pi boards"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
+            <div className="rail-stripe absolute inset-x-0 bottom-3 mx-3 bg-white/85 dark:bg-[#0a0e26]/80 rounded-sm" aria-hidden="true" />
           </div>
         </div>
       </section>
 
       {/* Transparent Affiliate & Sourcing Disclosure */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0B162C] px-5 py-3.5 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-300">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0e1431] px-5 py-3.5 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-300">
         <Info className="w-4 h-4 text-cyan-600 dark:text-cyan-400 mt-0.5 shrink-0" aria-hidden="true" />
         <div>
           <span className="font-semibold text-slate-900 dark:text-white">
@@ -247,7 +248,7 @@ export function MarketplaceView({
 
       {/* Filter & Search Bar */}
       <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/75 dark:bg-[#0D1829] border border-slate-300/60 dark:border-slate-800 rounded-lg">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/75 dark:bg-[#121940] border border-slate-300/60 dark:border-slate-800 rounded-lg">
           {FILTERS.map((cat) => (
             <button
               key={cat}
@@ -279,7 +280,7 @@ export function MarketplaceView({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search ESP32, Hshop, I2C, SKU..."
-              className="w-full pl-8 pr-3 py-2 text-xs bg-white dark:bg-[#0D1829] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+              className="w-full pl-8 pr-3 py-2 text-xs bg-white dark:bg-[#121940] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
             />
           </div>
 
@@ -290,7 +291,7 @@ export function MarketplaceView({
             id="market-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
-            className="px-3 py-2 text-xs bg-white dark:bg-[#0D1829] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+            className="px-3 py-2 text-xs bg-white dark:bg-[#121940] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Giá VND: Thấp đến Cao</option>
@@ -312,11 +313,11 @@ export function MarketplaceView({
           return (
             <article
               key={item.id}
-              className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden flex flex-col justify-between hover:border-cyan-500/60 dark:hover:border-cyan-500/50 transition-colors shadow-xs"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] overflow-hidden flex flex-col justify-between hover:border-cyan-500/60 dark:hover:border-cyan-500/50 transition-colors"
             >
               <div>
                 {/* Realistic 2D Product Photo + 3D Inspector Trigger */}
-                <div className="relative h-48 engineering-grid border-b border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden bg-slate-50 dark:bg-[#081020]">
+                <div className="relative h-48 engineering-grid border-b border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden bg-slate-50 dark:bg-[#0a0e26]">
                   {showPhoto ? (
                     <img
                       src={item.vn.photoUrl}
@@ -360,7 +361,7 @@ export function MarketplaceView({
                         })
                       }
                       aria-label={`View 3D Model of ${item.name}`}
-                      className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-medium bg-[#0B162C]/90 hover:bg-cyan-700 text-white rounded-md border border-slate-600 transition-colors"
+                      className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-medium bg-[#0e1431]/90 hover:bg-cyan-700 text-white rounded-md border border-slate-600 transition-colors"
                     >
                       <Box className="w-3 h-3 text-cyan-300" aria-hidden="true" />
                       <span>3D Model</span>
@@ -383,7 +384,7 @@ export function MarketplaceView({
                   </p>
 
                   {/* Seller Credibility, Price Freshness & Source */}
-                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] px-3 py-2 space-y-1 text-[11px]">
+                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] px-3 py-2 space-y-1 text-[11px]">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
                         {item.vn.shopeeShop}
@@ -461,7 +462,7 @@ export function MarketplaceView({
                 </div>
               </div>
 
-              <div className="px-5 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#081020] space-y-3">
+              <div className="px-5 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0a0e26] space-y-3">
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
                     <div className="text-lg font-mono font-bold text-orange-600 dark:text-orange-400 tabular-nums">
@@ -480,7 +481,7 @@ export function MarketplaceView({
                       href={item.vn.realStoreUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111F36] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 rounded-lg whitespace-nowrap"
+                      className="inline-flex items-center gap-1 px-2 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#182050] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 rounded-lg whitespace-nowrap"
                     >
                       <span>{language === 'vi' ? 'Web Shop' : 'Store'}</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -503,7 +504,7 @@ export function MarketplaceView({
                     onClick={() => onLaunchInWorkbench(item.kind, item.id)}
                     title="Open in Circuit Workbench"
                     aria-label={`Test ${item.name} in Workbench`}
-                    className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111F36] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#182B49] rounded-lg whitespace-nowrap"
+                    className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#182050] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1f2856] rounded-lg whitespace-nowrap"
                   >
                     <Cpu className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
                     <span>{language === 'vi' ? 'Mô phỏng' : 'Simulate'}</span>
@@ -518,7 +519,7 @@ export function MarketplaceView({
                         ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed'
                         : added
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 text-white'
+                        : 'bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 text-white'
                     }`}
                   >
                     {isOutOfStock ? (
@@ -546,10 +547,10 @@ export function MarketplaceView({
       <section
         id="counterfeit-guide"
         data-testid="counterfeit-guide-section"
-        className="rounded-xl border border-amber-300/80 dark:border-amber-900/70 bg-white dark:bg-[#0D1829] p-6 sm:p-8 space-y-5 shadow-xs"
+        className="rounded-xl border border-amber-300/80 dark:border-amber-900/70 bg-white dark:bg-[#121940] p-6 sm:p-8 space-y-5"
       >
         <div className="space-y-1.5">
-          <div className="text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          <div className="text-xs font-medium text-amber-700 dark:text-amber-400">
             HARDWARE_QUALITY_CONTROL · ESP32 · STM32 · CH340 / FT232RL
           </div>
           <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
@@ -561,7 +562,7 @@ export function MarketplaceView({
           {COUNTERFEIT_ADVISORIES.map((adv) => (
             <article
               key={adv.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-5 space-y-3 text-xs"
+              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-5 space-y-3 text-xs"
             >
               <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400">
                 <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -604,7 +605,7 @@ export function MarketplaceView({
       <section
         id="offline-shops-vn"
         data-testid="vn-offline-shops-section"
-        className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 sm:p-8 space-y-6 shadow-xs"
+        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 sm:p-8 space-y-6"
       >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
           <div className="space-y-1.5">
@@ -619,7 +620,7 @@ export function MarketplaceView({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-[#081020] border border-slate-200 dark:border-slate-800 rounded-lg self-start">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-[#0a0e26] border border-slate-200 dark:border-slate-800 rounded-lg self-start">
             {CITIES.map((city) => (
               <button
                 key={city}
@@ -663,7 +664,7 @@ export function MarketplaceView({
                   value={addressQuery}
                   onChange={(e) => setAddressQuery(e.target.value)}
                   placeholder="VD: Thủ Đức, Quận 10, Bách Khoa Hà Nội, Liên Chiểu..."
-                  className="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                  className="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
                 />
               </div>
               <div className="text-[11px] font-mono text-cyan-700 dark:text-cyan-400">
@@ -683,7 +684,7 @@ export function MarketplaceView({
                   className={`px-2.5 py-1 text-[11px] rounded-md border transition-colors ${
                     userAnchor.id === anchor.id
                       ? 'bg-cyan-50 dark:bg-cyan-950/60 border-cyan-500 text-cyan-900 dark:text-cyan-200 font-medium'
-                      : 'bg-slate-50 dark:bg-[#081020] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      : 'bg-slate-50 dark:bg-[#0a0e26] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
                   {anchor.label}
@@ -692,7 +693,7 @@ export function MarketplaceView({
             </div>
 
             {/* Local Relative Proximity Radar (Zero Google Maps JS SDK) */}
-            <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-[#081222] p-4 space-y-2">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#081222] p-4 space-y-2">
               <div className="flex items-center justify-between text-[11px] font-mono text-cyan-300">
                 <span>LOCAL PROXIMITY PLOT ({cityFilter})</span>
                 <span>CENTER = YOU</span>
@@ -724,7 +725,7 @@ export function MarketplaceView({
                         stroke="rgba(34,211,238,0.35)"
                         strokeWidth="1"
                       />
-                      <circle cx={px} cy={py} r="5" fill="#22d3ee" />
+                      <circle cx={px} cy={py} r="5" fill="#6f8bff" />
                       <text
                         x={px + 7}
                         y={py + (idx % 2 === 0 ? -4 : 10)}
@@ -772,7 +773,7 @@ export function MarketplaceView({
               return (
                 <article
                   key={shop.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-4 flex flex-col justify-between gap-3 hover:border-cyan-500/60 transition-colors"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-4 flex flex-col justify-between gap-3 hover:border-cyan-500/60 transition-colors"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
@@ -810,7 +811,7 @@ export function MarketplaceView({
                       {shop.specialties.map((sp) => (
                         <span
                           key={sp}
-                          className="px-2 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-[#0D1829] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                          className="px-2 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-[#121940] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                         >
                           {sp}
                         </span>
@@ -823,7 +824,7 @@ export function MarketplaceView({
                       href={mapsSearchUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-slate-800 dark:text-slate-100 bg-white dark:bg-[#111F36] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#182B49] rounded-lg"
+                      className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-slate-800 dark:text-slate-100 bg-white dark:bg-[#182050] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1f2856] rounded-lg"
                     >
                       <MapPin className="w-3 h-3 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                       <span>Google Maps</span>

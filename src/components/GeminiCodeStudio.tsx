@@ -128,27 +128,24 @@ export function GeminiCodeStudio({
   }
 
   return (
-    <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs">
-      <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex flex-wrap items-center justify-between gap-3">
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] overflow-hidden">
+      <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-            SEC.03 · FIRMWARE WORKSPACE
-          </div>
           <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
-            Firmware Editor &amp; MCU Code Studio
+            Firmware editor
           </h3>
           <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-            Target: {mcu.shortName} · {mcu.language} · {mcu.operatingVoltage.toFixed(1)}V GPIO
+            For {mcu.shortName} in {mcu.language}, {mcu.operatingVoltage.toFixed(1)} V GPIO
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-[#081020] border border-slate-300/60 dark:border-slate-800 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-[#0a0e26] border border-slate-300/60 dark:border-slate-800 rounded-lg">
           <button
             type="button"
             onClick={() => setMode('generate')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors ${
               mode === 'generate'
-                ? 'bg-white dark:bg-[#162642] text-slate-900 dark:text-white shadow-sm'
+                ? 'bg-white dark:bg-[#1b2350] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -160,7 +157,7 @@ export function GeminiCodeStudio({
             onClick={() => setMode('debug')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors ${
               mode === 'debug'
-                ? 'bg-white dark:bg-[#162642] text-slate-900 dark:text-white shadow-sm'
+                ? 'bg-white dark:bg-[#1b2350] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -172,7 +169,7 @@ export function GeminiCodeStudio({
             onClick={() => setMode('port')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors ${
               mode === 'port'
-                ? 'bg-white dark:bg-[#162642] text-slate-900 dark:text-white shadow-sm'
+                ? 'bg-white dark:bg-[#1b2350] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -184,8 +181,8 @@ export function GeminiCodeStudio({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
         {/* Left: Code Editor / Syntax Preview */}
-        <div className="lg:col-span-7 flex flex-col bg-[#0B1324]">
-          <div className="px-4 py-2 bg-[#111C33] border-b border-slate-700/80 text-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <div className="lg:col-span-7 flex flex-col bg-[#0c122e]">
+          <div className="px-4 py-2 bg-[#141b40] border-b border-slate-700/80 text-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <span>firmware_main ({mcu.language})</span>
             <div className="flex items-center gap-2">
               <span className="tabular-nums text-slate-400">{code.split('\n').length}L</span>
@@ -238,11 +235,11 @@ export function GeminiCodeStudio({
                 onChange={(e) => onChangeCode(e.target.value)}
                 spellCheck={false}
                 rows={14}
-                className="w-full flex-1 p-4 bg-[#0B1324] text-slate-100 font-mono text-xs leading-relaxed focus:outline-none resize-y"
+                className="w-full flex-1 p-4 bg-[#0c122e] text-slate-100 font-mono text-xs leading-relaxed focus:outline-none resize-y"
               />
             </>
           ) : (
-            <div className="p-2 bg-[#0B1324]">
+            <div className="p-2 bg-[#0c122e]">
               <CodeBlock
                 code={code}
                 language={mcu.language.toLowerCase().includes('python') ? 'python' : 'cpp'}
@@ -254,7 +251,7 @@ export function GeminiCodeStudio({
         </div>
 
         {/* Right: Gemini MCU Assistant */}
-        <div className="lg:col-span-5 p-4 flex flex-col gap-3 bg-white dark:bg-[#0D1829]">
+        <div className="lg:col-span-5 p-4 flex flex-col gap-3 bg-white dark:bg-[#121940]">
           {mode === 'port' && (
             <div>
               <label
@@ -267,7 +264,7 @@ export function GeminiCodeStudio({
                 id="port-target-mcu"
                 value={targetMcuId}
                 onChange={(e) => setTargetMcuId(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-[#081020] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
               >
                 {MICROCONTROLLERS.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -301,7 +298,7 @@ export function GeminiCodeStudio({
                   ? 'e.g. ESP32 reboots with Guru Meditation Error / Brownout detector triggered when servo moves'
                   : 'e.g. Convert Arduino Servo + Wire pins cleanly to ESP32-WROOM-32'
               }
-              className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+              className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
             />
           </div>
 
@@ -341,7 +338,7 @@ export function GeminiCodeStudio({
           )}
 
           {aiResult && (
-            <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#081020] space-y-2.5 text-xs">
+            <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0e26] space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
                   Gemini Analysis ({aiResult.language})

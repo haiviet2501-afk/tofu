@@ -48,7 +48,7 @@ function createBenchMatTexture(darkMode: boolean): THREE.CanvasTexture {
   canvas.height = 640;
   const ctx = canvas.getContext('2d')!;
 
-  ctx.fillStyle = darkMode ? '#091529' : '#0E203C';
+  ctx.fillStyle = darkMode ? '#0c1230' : '#0E203C';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.strokeStyle = darkMode ? 'rgba(34, 211, 238, 0.12)' : 'rgba(56, 189, 248, 0.14)';
@@ -580,9 +580,9 @@ export function Circuit3DViewport({
   }, [darkMode]);
 
   return (
-    <div className="relative rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs">
+    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] overflow-hidden">
       {/* Header Strip */}
-      <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
           <Box className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
           <span className="font-display font-semibold text-slate-900 dark:text-slate-100">
@@ -612,8 +612,8 @@ export function Circuit3DViewport({
         <div ref={mountRef} className="w-full h-[390px] sm:h-[415px] cursor-grab active:cursor-grabbing" />
 
         {/* Top-Left Telemetry Inspection Readout */}
-        <div className="pointer-events-none absolute top-3 left-3 max-w-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0B162C]/95 px-3 py-2.5 shadow-sm">
-          <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+        <div className="pointer-events-none absolute top-3 left-3 max-w-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0e1431]/95 px-3 py-2.5 shadow-sm">
+          <div className="text-xs font-medium text-cyan-700 dark:text-cyan-400">
             INSPECTED NODE · {inspectInfo.voltage}
           </div>
           <div className="mt-0.5 text-xs font-display font-bold text-slate-900 dark:text-slate-100 truncate">
@@ -632,7 +632,7 @@ export function Circuit3DViewport({
 
         {/* Bottom Collapsible Camera Controls Dock */}
         <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0B162C]/95 p-1.5 shadow-sm">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0e1431]/95 p-1.5 shadow-sm">
             <button
               type="button"
               onClick={() => setControlsCollapsed((c) => !c)}
@@ -696,7 +696,7 @@ export function Circuit3DViewport({
             )}
           </div>
 
-          <div className="pointer-events-none hidden md:block rounded border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0B162C]/95 px-2.5 py-1 text-[11px] font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+          <div className="pointer-events-none hidden md:block rounded border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0e1431]/95 px-2.5 py-1 text-[11px] font-mono text-slate-600 dark:text-slate-300 tabular-nums">
             {placedComponents.length} 3D modules · {wires.length} jumper leads
           </div>
         </div>

@@ -322,7 +322,8 @@ export function gradeHomeworkAnswer(
 
 export function parseHashRoute(hash: string): { tab: AppTab; sectionAnchor?: string } {
   const clean = hash.replace(/^#/, '').trim().toLowerCase();
-  if (!clean || clean === 'workbench') return { tab: 'workbench' };
+  if (!clean || clean === 'home') return { tab: 'home' };
+  if (clean === 'workbench') return { tab: 'workbench' };
   if (clean === 'offline-shops-vn') {
     return { tab: 'marketplace', sectionAnchor: 'offline-shops-vn' };
   }
@@ -350,12 +351,14 @@ export function parseHashRoute(hash: string): { tab: AppTab; sectionAnchor?: str
       sectionAnchor: clean === 'bug-report' ? 'bug-report' : undefined,
     };
   }
-  return { tab: 'workbench' };
+  return { tab: 'home' };
 }
 
 export function formatHashRoute(tab: AppTab, sectionAnchor?: string): string {
   if (sectionAnchor) return `#${sectionAnchor}`;
   switch (tab) {
+    case 'home':
+      return '#home';
     case 'workbench':
       return '#workbench';
     case 'marketplace':

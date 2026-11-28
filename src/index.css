@@ -1,38 +1,107 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  CircuitForge design tokens — palette taken from the breadboard on every student's desk:
+  cool plastic grey, indigo solder-mask ink, the blue (−) and red (+) power rails.
+  The Tailwind families the views already use are remapped here, so every screen
+  picks up the new system without touching each className:
+    slate   → indigo-tinted neutral (ink + plastic)
+    cyan    → rail blue (primary accent)
+    rose    → rail red (power / destructive)
+*/
 @theme {
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-slate-50: oklch(0.982 0.004 270);
+  --color-slate-100: oklch(0.958 0.008 270);
+  --color-slate-200: oklch(0.915 0.013 270);
+  --color-slate-300: oklch(0.855 0.02 270);
+  --color-slate-400: oklch(0.7 0.03 270);
+  --color-slate-500: oklch(0.515 0.04 270);
+  --color-slate-600: oklch(0.46 0.045 270);
+  --color-slate-700: oklch(0.38 0.05 270);
+  --color-slate-800: oklch(0.29 0.058 272);
+  --color-slate-900: oklch(0.22 0.065 274);
+  --color-slate-950: oklch(0.16 0.06 276);
+
+  --color-cyan-50: oklch(0.97 0.018 268);
+  --color-cyan-100: oklch(0.935 0.038 268);
+  --color-cyan-200: oklch(0.875 0.072 268);
+  --color-cyan-300: oklch(0.8 0.115 268);
+  --color-cyan-400: oklch(0.71 0.16 268);
+  --color-cyan-500: oklch(0.6 0.2 266);
+  --color-cyan-600: oklch(0.52 0.215 266);
+  --color-cyan-700: oklch(0.45 0.2 266);
+  --color-cyan-800: oklch(0.38 0.165 267);
+  --color-cyan-900: oklch(0.32 0.125 268);
+  --color-cyan-950: oklch(0.24 0.09 270);
+
+  --color-rose-50: oklch(0.97 0.016 22);
+  --color-rose-100: oklch(0.935 0.035 22);
+  --color-rose-200: oklch(0.88 0.07 22);
+  --color-rose-300: oklch(0.8 0.12 23);
+  --color-rose-400: oklch(0.7 0.18 24);
+  --color-rose-500: oklch(0.62 0.215 25);
+  --color-rose-600: oklch(0.57 0.215 26);
+  --color-rose-700: oklch(0.49 0.19 26);
+  --color-rose-800: oklch(0.41 0.155 26);
+  --color-rose-900: oklch(0.35 0.12 25);
+  --color-rose-950: oklch(0.25 0.085 25);
+
+  --color-rail-red: #e0313a;
+  --color-rail-blue: #2347d9;
+  --color-ink: #10163a;
+  --color-plastic: #edf0f4;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #f4f6f9;
-    color: #0f172a;
-    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-color: var(--color-plastic);
+    color: var(--color-ink);
+    line-height: 1.55;
   }
 
   html.dark body {
-    background-color: #070e1a;
-    color: #f1f5f9;
-    background-image: radial-gradient(rgba(34, 211, 238, 0.09) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-color: #0a0e26;
+    color: #e6eafb;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   code, pre, .font-mono {
     font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rail-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #8ea3ff;
+  }
+
+  ::selection {
+    background: #c9d3ff;
+    color: var(--color-ink);
   }
 }
 
@@ -40,52 +109,71 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Precision blueprint schematic grid */
+/* Breadboard power rail: the brand's one recurring device (red + / blue −). */
+.rail-stripe {
+  height: 6px;
+  background:
+    linear-gradient(var(--color-rail-red), var(--color-rail-red)) top / 100% 2px no-repeat,
+    linear-gradient(var(--color-rail-blue), var(--color-rail-blue)) bottom / 100% 2px no-repeat;
+}
+
+/* Precision blueprint schematic grid (workbench canvas) */
 .engineering-grid {
-  background-color: #eef2f7;
+  background-color: #eef1f7;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(to right, rgba(8, 145, 178, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 145, 178, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(16, 22, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 22, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(35, 71, 217, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 71, 217, 0.08) 1px, transparent 1px);
   background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
 }
 
 html.dark .engineering-grid {
-  background-color: #091326;
+  background-color: #0c1230;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to right, rgba(34, 211, 238, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.1) 1px, transparent 1px);
+    linear-gradient(to right, rgba(160, 172, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 172, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(111, 139, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(111, 139, 255, 0.12) 1px, transparent 1px);
   background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
 }
 
-/* Measurement-style schematic divider */
 .blueprint-rule {
   position: relative;
   height: 1px;
-  background: linear-gradient(90deg, rgba(8, 145, 178, 0.45), rgba(148, 163, 184, 0.25) 70%, transparent);
+  background: linear-gradient(90deg, rgba(35, 71, 217, 0.45), rgba(148, 158, 200, 0.25) 70%, transparent);
 }
 
 html.dark .blueprint-rule {
-  background: linear-gradient(90deg, rgba(34, 211, 238, 0.5), rgba(51, 65, 85, 0.5) 70%, transparent);
+  background: linear-gradient(90deg, rgba(111, 139, 255, 0.5), rgba(50, 60, 110, 0.5) 70%, transparent);
 }
 
-/* Subtle section entrance fade */
 @keyframes cfFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-cf-enter {
   animation: cfFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Home hero: LED driven by the "flashed" blink sketch */
+@keyframes cfBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.12; }
+}
+
+.led-blink {
+  animation: cfBlink 1s steps(1, end) infinite;
+}
+
+@keyframes cfFlash {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.flash-progress {
+  animation: cfFlash 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,4 +182,5 @@ html.dark .blueprint-rule {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .led-blink { animation: none; opacity: 1; }
 }

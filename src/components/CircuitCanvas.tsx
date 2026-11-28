@@ -126,7 +126,7 @@ export function CircuitCanvas({
     if (fromType === 'pwm' || toType === 'pwm') {
       return '#ea580c';
     }
-    return '#0891b2';
+    return '#2347d9';
   }
 
   function handlePinClick(e: React.MouseEvent, pin: PendingPin) {
@@ -171,8 +171,8 @@ export function CircuitCanvas({
   }
 
   return (
-    <div className="relative rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs">
-      <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
+    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] overflow-hidden">
+      <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="font-display font-semibold text-slate-900 dark:text-slate-100">
             2D Pinout &amp; Schematic Wiring
@@ -230,8 +230,8 @@ export function CircuitCanvas({
               width={MCU_W}
               height={mcuHeight}
               rx={10}
-              fill="#0B162C"
-              stroke={darkMode ? '#22d3ee' : '#1e293b'}
+              fill="#0e1431"
+              stroke={darkMode ? '#6f8bff' : '#1e293b'}
               strokeWidth={1.75}
             />
             <rect x={MCU_X + 76} y={MCU_Y - 8} width={88} height={18} rx={3} fill="#94a3b8" />
@@ -250,7 +250,7 @@ export function CircuitCanvas({
               x={MCU_X + MCU_W / 2}
               y={MCU_Y + 44}
               textAnchor="middle"
-              fill="#38bdf8"
+              fill="#7d95ff"
               fontSize="10"
               fontFamily="JetBrains Mono, monospace"
             >
@@ -296,7 +296,7 @@ export function CircuitCanvas({
                     cy={py}
                     r={isSelected ? 7.5 : 5.5}
                     fill={fill}
-                    stroke={isSelected ? '#22d3ee' : '#0B162C'}
+                    stroke={isSelected ? '#6f8bff' : '#0e1431'}
                     strokeWidth={2}
                   />
                   <text
@@ -337,7 +337,7 @@ export function CircuitCanvas({
                     cy={py}
                     r={isSelected ? 7.5 : 5.5}
                     fill="#fbbf24"
-                    stroke={isSelected ? '#22d3ee' : '#0B162C'}
+                    stroke={isSelected ? '#6f8bff' : '#0e1431'}
                     strokeWidth={2}
                   />
                   <text
@@ -376,10 +376,10 @@ export function CircuitCanvas({
                   width={compW}
                   height={compH}
                   rx={8}
-                  fill={darkMode ? '#0D1829' : '#ffffff'}
+                  fill={darkMode ? '#121940' : '#ffffff'}
                   stroke={
                     simOut?.powered && simOut?.active
-                      ? '#06b6d4'
+                      ? '#3d5ef0'
                       : darkMode
                       ? '#334155'
                       : '#cbd5e1'
@@ -394,14 +394,14 @@ export function CircuitCanvas({
                   width={compW}
                   height={26}
                   rx={8}
-                  fill={darkMode ? '#132238' : '#f8fafc'}
+                  fill={darkMode ? '#19214a' : '#f8fafc'}
                 />
                 <line
                   x1={0}
                   y1={26}
                   x2={compW}
                   y2={26}
-                  stroke={darkMode ? '#1e3250' : '#e2e8f0'}
+                  stroke={darkMode ? '#243066' : '#e2e8f0'}
                   strokeWidth={1}
                 />
                 <text
@@ -454,7 +454,7 @@ export function CircuitCanvas({
                       ? '#ef4444'
                       : pin.type === 'gnd'
                       ? '#64748b'
-                      : '#0891b2';
+                      : '#2347d9';
                   return (
                     <g
                       key={pin.id}
@@ -476,7 +476,7 @@ export function CircuitCanvas({
                         cy={py}
                         r={isSelected ? 7 : 5}
                         fill={fill}
-                        stroke={isSelected ? '#22d3ee' : darkMode ? '#0D1829' : '#ffffff'}
+                        stroke={isSelected ? '#6f8bff' : darkMode ? '#121940' : '#ffffff'}
                         strokeWidth={2}
                       />
                       <text
@@ -507,7 +507,7 @@ export function CircuitCanvas({
                             ? '#1e293b'
                             : '#e2e8f0'
                         }
-                        stroke="#0891b2"
+                        stroke="#2347d9"
                         strokeWidth={1.5}
                       />
                       <text
@@ -530,11 +530,11 @@ export function CircuitCanvas({
                         cy={28}
                         r={18}
                         fill={darkMode ? '#0f2942' : '#ecfeff'}
-                        stroke="#06b6d4"
+                        stroke="#3d5ef0"
                         strokeWidth={1.5}
                       />
                       <g transform={`translate(44, 28) rotate(${(simOut?.servoAngleDeg ?? 90) - 90})`}>
-                        <rect x={-3} y={-20} width={6} height={22} rx={3} fill="#0891b2" />
+                        <rect x={-3} y={-20} width={6} height={22} rx={3} fill="#2347d9" />
                         <circle cx={0} cy={0} r={4} fill={darkMode ? '#f8fafc' : '#0f172a'} />
                       </g>
                       <text
@@ -558,7 +558,7 @@ export function CircuitCanvas({
                           key={li}
                           x={5}
                           y={13 + li * 11}
-                          fill={simOut?.powered ? '#38bdf8' : '#475569'}
+                          fill={simOut?.powered ? '#7d95ff' : '#475569'}
                           fontSize="7.5"
                           fontFamily="JetBrains Mono, monospace"
                         >
@@ -611,8 +611,8 @@ export function CircuitCanvas({
                           width={82}
                           height={42}
                           rx={4}
-                          fill={darkMode ? '#132238' : '#f8fafc'}
-                          stroke={darkMode ? '#1e3250' : '#e2e8f0'}
+                          fill={darkMode ? '#19214a' : '#f8fafc'}
+                          stroke={darkMode ? '#243066' : '#e2e8f0'}
                         />
                         <text
                           x={45}
@@ -630,7 +630,7 @@ export function CircuitCanvas({
                           y={38}
                           textAnchor="middle"
                           fontSize="8"
-                          fill="#22d3ee"
+                          fill="#6f8bff"
                           fontFamily="JetBrains Mono, monospace"
                         >
                           {(simOut?.valueLabel ?? spec.interfaceType).slice(0, 14)}
@@ -709,7 +709,7 @@ export function CircuitCanvas({
       )}
 
       {wires.length > 0 && (
-        <div className="px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111F36] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#182050] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span className="font-mono tabular-nums">
             {placedComponents.length} modules · {wires.length} jumper connections
           </span>

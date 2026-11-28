@@ -12,9 +12,9 @@ import {
   FlaskConical,
   GraduationCap,
   HelpCircle,
-  Languages,
   PlaySquare,
 } from 'lucide-react';
+import heroAcademyImg from '../assets/images/academy_robotics_lab_1795428176004.jpg';
 import { ACADEMY_COURSES, ACADEMY_MAJOR_PROFILES } from '../data/academyCourses';
 import { ACADEMY_BADGES, CURRICULUM_STAGES } from '../engine/labGrader';
 import { getUiText } from '../i18n/translations';
@@ -210,44 +210,34 @@ export function AcademyView({
     return (
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 space-y-8 animate-cf-enter">
         {/* Academy Overview Hero */}
-        <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+        <section className="pt-2 pb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-cyan-700 dark:text-cyan-400 font-semibold">
-                    ENGINEERING_ACADEMY
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>8-Stage Path · 6 Majors</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums text-slate-900 dark:text-white font-medium">
-                    {overallProgress.completedCount}/{overallProgress.totalLessons}{' '}
-                    {language === 'vi' ? 'bài học' : 'lessons'} · {completedLabIds.length}/8{' '}
-                    {language === 'vi' ? 'bài lab' : 'labs'} · {earnedBadgeIds.length}/{ACADEMY_BADGES.length}{' '}
+                  <span className="tabular-nums text-sm font-sans text-slate-600 dark:text-slate-300">
+                    {language === 'vi' ? 'Tiến độ của bạn: ' : 'Your progress: '}
+                    <strong className="text-slate-900 dark:text-white">
+                      {overallProgress.completedCount}/{overallProgress.totalLessons}
+                    </strong>{' '}
+                    {language === 'vi' ? 'bài học, ' : 'lessons, '}
+                    <strong className="text-slate-900 dark:text-white">{completedLabIds.length}/8</strong>{' '}
+                    {language === 'vi' ? 'bài lab, ' : 'labs, '}
+                    <strong className="text-slate-900 dark:text-white">
+                      {earnedBadgeIds.length}/{ACADEMY_BADGES.length}
+                    </strong>{' '}
                     {language === 'vi' ? 'huy hiệu' : 'badges'}
                   </span>
                 </div>
 
-                {onChangeLanguage && (
-                  <button
-                    type="button"
-                    data-testid="academy-lang-toggle"
-                    onClick={() => onChangeLanguage(language === 'en' ? 'vi' : 'en')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 rounded-md hover:bg-cyan-100"
-                  >
-                    <Languages className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{language === 'en' ? 'EN → Tiếng Việt' : 'VI → English'}</span>
-                  </button>
-                )}
               </div>
-              <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-white">
                 {t.academyHeroTitle}
               </h1>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                 {t.academyHeroSubtitle}
               </p>
-              <div className="w-full max-w-md bg-slate-200 dark:bg-[#081020] h-2 rounded-full overflow-hidden">
+              <div className="w-full max-w-md bg-slate-200 dark:bg-[#0a0e26] h-2 rounded-full overflow-hidden">
                 <div
                   className="bg-cyan-600 dark:bg-cyan-400 h-full transition-all"
                   style={{ width: `${overallProgress.percent}%` }}
@@ -255,13 +245,14 @@ export function AcademyView({
               </div>
             </div>
 
-            <div className="lg:col-span-5 min-h-[220px] bg-slate-100 dark:bg-[#081020] border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-[#0a0e26]">
               <img
-                src="/src/assets/images/academy_robotics_lab_1795428176004.jpg"
+                src={heroAcademyImg}
                 alt="Embedded systems and robotics engineering laboratory with oscilloscope and robotic arm"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
+            <div className="rail-stripe absolute inset-x-0 bottom-3 mx-3 bg-white/85 dark:bg-[#0a0e26]/80 rounded-sm" aria-hidden="true" />
             </div>
           </div>
         </section>
@@ -270,13 +261,10 @@ export function AcademyView({
         <section
           id="leveled-path"
           data-testid="academy-leveled-path"
-          className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-5 shadow-xs"
+          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-5"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-                STEP_BY_STEP_CURRICULUM · SIMULATOR AUTO-GRADED
-              </div>
               <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">
                 {t.leveledPathTitle}
               </h2>
@@ -298,7 +286,7 @@ export function AcademyView({
                   className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                     labDone
                       ? 'border-emerald-400 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/20'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020]'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26]'
                   }`}
                 >
                   <div className="space-y-1.5">
@@ -323,7 +311,7 @@ export function AcademyView({
                       <button
                         type="button"
                         onClick={() => onLaunchLabInSimulator(stage.labId)}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-medium text-white bg-[#0B162C] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] font-medium text-white bg-[#0e1431] dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 rounded-lg transition-colors"
                       >
                         <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{t.launchSimLab}</span>
@@ -340,7 +328,7 @@ export function AcademyView({
                           setSelectedLessonId(course.lessons[0].id);
                         }
                       }}
-                      className="px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111F36] border border-slate-300 dark:border-slate-700 rounded-lg hover:border-cyan-500"
+                      className="px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#182050] border border-slate-300 dark:border-slate-700 rounded-lg hover:border-cyan-500"
                     >
                       {language === 'vi' ? 'Bài giảng' : 'Lesson'}
                     </button>
@@ -357,13 +345,10 @@ export function AcademyView({
           data-testid="mechatronics-track-section"
           className="grid grid-cols-1 lg:grid-cols-12 gap-6"
         >
-          <div className="lg:col-span-7 rounded-xl border border-amber-300 dark:border-amber-800/80 bg-white dark:bg-[#0D1829] p-6 flex flex-col justify-between gap-4 shadow-xs">
+          <div className="lg:col-span-7 rounded-xl border border-amber-300 dark:border-amber-800/80 bg-white dark:bg-[#121940] p-6 flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-400">
-                <Cog className="w-4 h-4" aria-hidden="true" />
-                <span>MECHATRONICS_SPECIALIZATION · ENCODERS · TB6612FNG · PID</span>
-              </div>
-              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
+                <Cog className="w-5 h-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                 {t.mechatronicsTrackTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -396,14 +381,14 @@ export function AcademyView({
                   const mechCourse = ACADEMY_COURSES.find((c) => c.id === 'course-mechatronics-pid');
                   if (mechCourse) setSelectedLessonId(mechCourse.lessons[0].id);
                 }}
-                className="px-4 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-[#132238] border border-slate-300 dark:border-slate-700 rounded-lg hover:border-amber-500"
+                className="px-4 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-[#19214a] border border-slate-300 dark:border-slate-700 rounded-lg hover:border-amber-500"
               >
                 {language === 'vi' ? 'Đọc Giáo Trình Cơ Điện Tử' : 'Open Mechatronics Lectures'}
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-3 shadow-xs">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-display font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
                 <Award className="w-4 h-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
@@ -422,7 +407,7 @@ export function AcademyView({
                     className={`rounded-lg border px-3 py-2 space-y-0.5 ${
                       unlocked
                         ? 'border-emerald-400 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] text-slate-500 dark:text-slate-400'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     <div className="font-semibold flex items-center gap-1.5">
@@ -480,7 +465,7 @@ export function AcademyView({
                   key={major.discipline}
                   type="button"
                   onClick={() => openMajor(major.discipline)}
-                  className={`group text-left rounded-2xl border bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between ${major.accentBorderClass}`}
+                  className={`group text-left rounded-2xl border bg-white dark:bg-[#121940] overflow-hidden hover:shadow-md transition-all flex flex-col justify-between ${major.accentBorderClass}`}
                 >
                   <div>
                     {/* Domain-Themed Visual Header */}
@@ -517,16 +502,16 @@ export function AcademyView({
                       </p>
 
                       <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono text-slate-600 dark:text-slate-300">
-                        <div className="rounded-lg bg-slate-100 dark:bg-[#081020] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
+                        <div className="rounded-lg bg-slate-100 dark:bg-[#0a0e26] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
                           {lessonIds.length} Lectures ({doneLessons} done)
                         </div>
-                        <div className="rounded-lg bg-slate-100 dark:bg-[#081020] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
+                        <div className="rounded-lg bg-slate-100 dark:bg-[#0a0e26] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
                           {major.videos.length} Video Classes
                         </div>
-                        <div className="rounded-lg bg-slate-100 dark:bg-[#081020] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
+                        <div className="rounded-lg bg-slate-100 dark:bg-[#0a0e26] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
                           {major.courseLinks.length} Free Uni Courses
                         </div>
-                        <div className="rounded-lg bg-slate-100 dark:bg-[#081020] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
+                        <div className="rounded-lg bg-slate-100 dark:bg-[#0a0e26] px-2.5 py-1.5 border border-slate-200 dark:border-slate-800">
                           {major.homework.length} Homework ({doneHw} done)
                         </div>
                       </div>
@@ -535,7 +520,7 @@ export function AcademyView({
 
                   {/* Card Footer CTA & Progress Bar */}
                   <div className="px-5 pb-5 space-y-2.5">
-                    <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#081020] overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#0a0e26] overflow-hidden">
                       <div
                         className="h-full bg-cyan-600 dark:bg-cyan-400 transition-all"
                         style={{ width: `${pct}%` }}
@@ -576,7 +561,7 @@ export function AcademyView({
             setSelectedMajor(null);
             window.scrollTo({ top: 0, behavior: 'auto' });
           }}
-          className="inline-flex items-center gap-2 self-start px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1829] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500 transition-colors"
+          className="inline-flex items-center gap-2 self-start px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#121940] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>All 6 Engineering Majors</span>
@@ -594,7 +579,7 @@ export function AcademyView({
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
                 m.discipline === selectedMajor
                   ? `${m.accentBgClass} ${m.accentTextClass} ${m.accentBorderClass} font-semibold`
-                  : 'bg-white dark:bg-[#0D1829] border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'bg-white dark:bg-[#121940] border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {m.discipline}
@@ -606,7 +591,7 @@ export function AcademyView({
       {/* Bespoke Major Theme Hero Banner */}
       <section
         data-testid={`major-banner-${selectedMajor}`}
-        className={`rounded-2xl border overflow-hidden shadow-xs bg-white dark:bg-[#0D1829] ${activeMajorProfile.accentBorderClass}`}
+        className={`rounded-2xl border overflow-hidden bg-white dark:bg-[#121940] ${activeMajorProfile.accentBorderClass}`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 sm:p-7 space-y-3">
@@ -655,7 +640,7 @@ export function AcademyView({
         <div
           role="tablist"
           aria-label="Major workspace sections"
-          className="inline-flex flex-wrap gap-1.5 p-1 bg-slate-200/75 dark:bg-[#0D1829] border border-slate-300/70 dark:border-slate-800 rounded-xl"
+          className="inline-flex flex-wrap gap-1.5 p-1 bg-slate-200/75 dark:bg-[#121940] border border-slate-300/70 dark:border-slate-800 rounded-xl"
         >
           {(
             [
@@ -688,7 +673,7 @@ export function AcademyView({
                 onClick={() => setMajorSection(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-white dark:bg-cyan-600 text-slate-900 dark:text-white shadow-xs font-semibold'
+                    ? 'bg-white dark:bg-cyan-600 text-slate-900 dark:text-white font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -722,7 +707,7 @@ export function AcademyView({
                   setQuizChoice(null);
                 }
               }}
-              className="px-3 py-1.5 text-xs bg-white dark:bg-[#0D1829] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
+              className="px-3 py-1.5 text-xs bg-white dark:bg-[#121940] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
             >
               {LEVELS.map((l) => (
                 <option key={l} value={l}>
@@ -739,7 +724,7 @@ export function AcademyView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <aside className="lg:col-span-4 space-y-3">
             {majorCourses.length === 0 ? (
-              <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-5 text-center space-y-2.5">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-5 text-center space-y-2.5">
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">
                   No {level} courses in {selectedMajor} yet
                 </p>
@@ -760,7 +745,7 @@ export function AcademyView({
                 return (
                   <div
                     key={course.id}
-                    className={`rounded-xl border bg-white dark:bg-[#0D1829] overflow-hidden transition-colors ${
+                    className={`rounded-xl border bg-white dark:bg-[#121940] overflow-hidden transition-colors ${
                       isActiveCourse
                         ? 'border-cyan-500 dark:border-cyan-500/70'
                         : 'border-slate-300 dark:border-slate-800 hover:border-cyan-400/50'
@@ -773,7 +758,7 @@ export function AcademyView({
                         setSelectedLessonId(course.lessons[0].id);
                         setQuizChoice(null);
                       }}
-                      className="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-[#111F36] transition-colors"
+                      className="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-[#182050] transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                         <span className="font-semibold text-cyan-700 dark:text-cyan-400">
@@ -788,7 +773,7 @@ export function AcademyView({
                     </button>
 
                     {isActiveCourse && (
-                      <div className="border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-[#081020]">
+                      <div className="border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-[#0a0e26]">
                         {course.lessons.map((lesson) => {
                           const done = completedLessonIds.includes(lesson.id);
                           const current = lesson.id === activeLesson.id;
@@ -802,8 +787,8 @@ export function AcademyView({
                               }}
                               className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-2 text-xs transition-colors ${
                                 current
-                                  ? 'bg-cyan-50 dark:bg-[#132642] text-cyan-950 dark:text-cyan-200 font-semibold'
-                                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#111F36]'
+                                  ? 'bg-cyan-50 dark:bg-[#1b2350] text-cyan-950 dark:text-cyan-200 font-semibold'
+                                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182050]'
                               }`}
                             >
                               <span className="truncate">
@@ -831,7 +816,7 @@ export function AcademyView({
 
           <main className="lg:col-span-8 space-y-6">
             {majorCourses.length === 0 ? (
-              <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 text-sm text-slate-600 dark:text-slate-300 space-y-2 shadow-xs">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 text-sm text-slate-600 dark:text-slate-300 space-y-2">
                 <p>
                   No lectures match the <span className="font-mono font-semibold text-slate-900 dark:text-white">{level}</span> level filter in{' '}
                   <span className="font-semibold text-slate-900 dark:text-white">{selectedMajor}</span>.
@@ -849,7 +834,7 @@ export function AcademyView({
                 </p>
               </div>
             ) : (
-            <article className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-5 shadow-xs">
+            <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -886,7 +871,7 @@ export function AcademyView({
                     className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                       isCompleted
                         ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                        : 'bg-[#0B162C] dark:bg-cyan-600 text-white hover:bg-slate-800 dark:hover:bg-cyan-500'
+                        : 'bg-[#0e1431] dark:bg-cyan-600 text-white hover:bg-slate-800 dark:hover:bg-cyan-500'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -904,7 +889,7 @@ export function AcademyView({
               </div>
 
               <div className="space-y-3">
-                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-cyan-400">
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-cyan-400">
                   {language === 'vi' ? 'Nguyên Lý Kỹ Thuật Cốt Lõi' : 'Core Engineering Principles'}
                 </h3>
                 <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5 leading-relaxed">
@@ -918,8 +903,8 @@ export function AcademyView({
               </div>
 
               {activeLesson.formula && (
-                <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#081020] p-4 space-y-1">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-cyan-400">
+                <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0e26] p-4 space-y-1">
+                  <div className="text-xs font-medium text-slate-500 dark:text-cyan-400">
                     {activeLesson.formulaLabel}
                   </div>
                   <div className="text-base font-mono font-semibold text-slate-900 dark:text-white">
@@ -948,7 +933,7 @@ export function AcademyView({
 
               {/* Interactive Knowledge Check */}
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-cyan-400">
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-cyan-400">
                   {language === 'vi' ? 'Kiểm Tra Nhanh Kiến Thức' : 'Concept Verification Quiz'}
                 </h3>
                 <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
@@ -973,7 +958,7 @@ export function AcademyView({
                             ? correct
                               ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-medium'
                               : 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200 font-medium'
-                            : 'bg-white dark:bg-[#081020] border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#132238] text-slate-700 dark:text-slate-200'
+                            : 'bg-white dark:bg-[#0a0e26] border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#19214a] text-slate-700 dark:text-slate-200'
                         }`}
                       >
                         {opt}
@@ -1004,7 +989,7 @@ export function AcademyView({
               {activeCourse.chapterQuiz && activeCourse.chapterQuiz.length > 0 && (
                 <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400">
+                    <h3 className="text-sm font-display font-semibold text-amber-700 dark:text-amber-400">
                       {t.chapterQuizTitle} ({activeCourse.chapterQuiz.length})
                     </h3>
                   </div>
@@ -1014,7 +999,7 @@ export function AcademyView({
                       return (
                         <div
                           key={q.id}
-                          className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-4 space-y-2.5"
+                          className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-4 space-y-2.5"
                         >
                           <div className="text-xs sm:text-sm font-medium text-slate-900 dark:text-white">
                             {qIdx + 1}. {language === 'vi' ? q.questionVi : q.question}
@@ -1035,7 +1020,7 @@ export function AcademyView({
                                       ? ok
                                         ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold'
                                         : 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200 font-semibold'
-                                      : 'bg-white dark:bg-[#0D1829] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                                      : 'bg-white dark:bg-[#121940] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
                                   }`}
                                 >
                                   {opt}
@@ -1053,7 +1038,7 @@ export function AcademyView({
             )}
 
             {/* Interactive Engineering Sandbox Calculators */}
-            <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-5 shadow-xs">
+            <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-5">
               <div className="flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
                 <h2 className="text-base font-display font-semibold text-slate-900 dark:text-white">
@@ -1063,7 +1048,7 @@ export function AcademyView({
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {/* 1. LED Resistor Calculator */}
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-4 space-y-3 text-xs">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-4 space-y-3 text-xs">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     Ohm’s Law LED Resistor
                   </h3>
@@ -1137,7 +1122,7 @@ export function AcademyView({
                 </div>
 
                 {/* 2. Mechanical Gear Ratio & Torque */}
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-4 space-y-3 text-xs">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-4 space-y-3 text-xs">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     Gear Ratio &amp; Output Torque
                   </h3>
@@ -1204,7 +1189,7 @@ export function AcademyView({
                 </div>
 
                 {/* 3. Live PID Step Response Visualizer */}
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081020] p-4 space-y-3 text-xs">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0a0e26] p-4 space-y-3 text-xs">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     PID Step-Response Tuner
                   </h3>
@@ -1246,7 +1231,7 @@ export function AcademyView({
                       />
                     </div>
                   </div>
-                  <div className="rounded bg-[#050B16] border border-slate-800 p-2">
+                  <div className="rounded bg-[#070a1e] border border-slate-800 p-2">
                     <svg viewBox="0 0 320 90" className="w-full h-16" aria-label="PID response curve">
                       <line
                         x1="0"
@@ -1257,7 +1242,7 @@ export function AcademyView({
                         strokeDasharray="3 3"
                         strokeWidth="1"
                       />
-                      <polyline fill="none" stroke="#22d3ee" strokeWidth="2" points={pidCurvePoints} />
+                      <polyline fill="none" stroke="#6f8bff" strokeWidth="2" points={pidCurvePoints} />
                     </svg>
                   </div>
                 </div>
@@ -1273,7 +1258,7 @@ export function AcademyView({
           {activeMajorProfile.videos.map((vid) => (
             <article
               key={vid.id}
-              className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] overflow-hidden shadow-xs flex flex-col"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] overflow-hidden flex flex-col"
             >
               <div className="aspect-video bg-slate-950 border-b border-slate-200 dark:border-slate-800">
                 <iframe
@@ -1321,7 +1306,7 @@ export function AcademyView({
           {activeMajorProfile.courseLinks.map((course) => (
             <article
               key={course.url}
-              className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-4 shadow-xs flex flex-col justify-between"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs font-mono">
@@ -1344,7 +1329,7 @@ export function AcademyView({
                   href={course.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B162C] dark:bg-cyan-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-cyan-500 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0e1431] dark:bg-cyan-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-cyan-500 transition-colors"
                 >
                   <span>Open University Course</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1367,7 +1352,7 @@ export function AcademyView({
             return (
               <article
                 key={hw.id}
-                className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0D1829] p-6 space-y-4 shadow-xs"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121940] p-6 space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
                   <div>
@@ -1395,7 +1380,7 @@ export function AcademyView({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors self-start ${
                       done
                         ? 'bg-emerald-600 border-emerald-600 text-white'
-                        : 'bg-white dark:bg-[#081020] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-cyan-500'
+                        : 'bg-white dark:bg-[#0a0e26] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-cyan-500'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1427,7 +1412,7 @@ export function AcademyView({
                         }
                       }}
                       placeholder={`Enter value (${hw.unit ?? ''})`}
-                      className="w-48 px-3 py-2 text-sm font-mono bg-slate-50 dark:bg-[#081020] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                      className="w-48 px-3 py-2 text-sm font-mono bg-slate-50 dark:bg-[#0a0e26] text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
                     />
                     {hw.unit && (
                       <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -1437,7 +1422,7 @@ export function AcademyView({
                     <button
                       type="button"
                       onClick={() => handleCheckHomework(hw)}
-                      className="px-4 py-2 rounded-lg bg-[#0B162C] dark:bg-cyan-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-cyan-500 transition-colors"
+                      className="px-4 py-2 rounded-lg bg-[#0e1431] dark:bg-cyan-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-cyan-500 transition-colors"
                     >
                       Check Answer
                     </button>
@@ -1457,7 +1442,7 @@ export function AcademyView({
                             className={`text-left px-3.5 py-2.5 text-xs rounded-lg border transition-colors ${
                               selected
                                 ? 'bg-cyan-50 dark:bg-cyan-950/50 border-cyan-600 text-cyan-950 dark:text-cyan-100 font-semibold'
-                                : 'bg-slate-50 dark:bg-[#081020] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-cyan-500'
+                                : 'bg-slate-50 dark:bg-[#0a0e26] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-cyan-500'
                             }`}
                           >
                             {choice}
@@ -1468,7 +1453,7 @@ export function AcademyView({
                     <button
                       type="button"
                       onClick={() => handleCheckHomework(hw)}
-                      className="px-4 py-2 rounded-lg bg-[#0B162C] dark:bg-cyan-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-cyan-500 transition-colors"
+                      className="px-4 py-2 rounded-lg bg-[#0e1431] dark:bg-cyan-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-cyan-500 transition-colors"
                     >
                       Check Answer
                     </button>
@@ -1517,7 +1502,7 @@ export function AcademyView({
                 )}
 
                 {showSol && (
-                  <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#081020] p-3 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                  <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0e26] p-3 text-xs text-slate-700 dark:text-slate-200 space-y-1">
                     <div>
                       <span className="font-semibold text-cyan-700 dark:text-cyan-400">
                         Worked Solution:{' '}
