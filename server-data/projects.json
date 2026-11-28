@@ -1,0 +1,360 @@
+[
+  {
+    "id": "proj-1795428640765-02v8",
+    "name": "Automated Rover V2",
+    "description": "Blank cloud workspace targeting Arduino UNO R3 (ATmega328P).",
+    "mcuId": "arduino-uno-r3",
+    "placedComponents": [],
+    "wires": [],
+    "code": "// Arduino UNO R3 — Environmental & Actuator Loop\n#include <Servo.h>\n\nconst int TRIG_PIN = 9;\nconst int ECHO_PIN = 7;\nconst int LED_PIN  = 13;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);\n  Serial.println(\"UNO R3 Telemetry: Nominal 5V Rail\");\n  delay(500);\n  digitalWrite(LED_PIN, LOW);\n  delay(500);\n}",
+    "notes": "# Automated Rover V2\nTarget MCU: Arduino UNO R3 (ATmega328P)",
+    "version": "v1.0",
+    "createdAt": "2026-11-23T10:10:40.765Z",
+    "updatedAt": "2026-11-23T10:10:40.765Z"
+  },
+  {
+    "id": "proj-seed-weather",
+    "name": "ESP32 Environmental Telemetry Node",
+    "description": "Shared I2C weather node with BME280, SSD1306 OLED, and Wi-Fi MQTT telemetry.",
+    "mcuId": "esp32-wroom-32",
+    "placedComponents": [
+      {
+        "instanceId": "c_bme",
+        "componentId": "bme280-sensor",
+        "x": 560,
+        "y": 54
+      },
+      {
+        "instanceId": "c_oled",
+        "componentId": "oled-ssd1306",
+        "x": 560,
+        "y": 204
+      },
+      {
+        "instanceId": "c_res",
+        "componentId": "resistor-220",
+        "x": 370,
+        "y": 360
+      },
+      {
+        "instanceId": "c_led",
+        "componentId": "led-5mm-cobalt",
+        "x": 600,
+        "y": 360
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "fromNode": "mcu",
+        "fromPin": "3V3",
+        "toNode": "c_bme",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w2",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_bme",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w3",
+        "fromNode": "mcu",
+        "fromPin": "GPIO21",
+        "toNode": "c_bme",
+        "toPin": "SDA",
+        "color": "#059669"
+      },
+      {
+        "id": "w4",
+        "fromNode": "mcu",
+        "fromPin": "GPIO22",
+        "toNode": "c_bme",
+        "toPin": "SCL",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "w5",
+        "fromNode": "mcu",
+        "fromPin": "3V3",
+        "toNode": "c_oled",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w6",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_oled",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w7",
+        "fromNode": "mcu",
+        "fromPin": "GPIO21",
+        "toNode": "c_oled",
+        "toPin": "SDA",
+        "color": "#059669"
+      },
+      {
+        "id": "w8",
+        "fromNode": "mcu",
+        "fromPin": "GPIO22",
+        "toNode": "c_oled",
+        "toPin": "SCL",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "w9",
+        "fromNode": "mcu",
+        "fromPin": "GPIO2",
+        "toNode": "c_res",
+        "toPin": "P1",
+        "color": "#2563eb"
+      },
+      {
+        "id": "w10",
+        "fromNode": "c_res",
+        "fromPin": "P2",
+        "toNode": "c_led",
+        "toPin": "ANODE",
+        "color": "#2563eb"
+      },
+      {
+        "id": "w11",
+        "fromNode": "c_led",
+        "fromPin": "CATHODE",
+        "toNode": "mcu",
+        "toPin": "GND",
+        "color": "#1e293b"
+      }
+    ],
+    "code": "// ESP32 Shared I2C Weather Station\n#include <Wire.h>\n#include <Adafruit_BME280.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_BME280 bme;\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(21, 22);\n  bme.begin(0x76);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n}\n\nvoid loop() {\n  float t = bme.readTemperature();\n  float h = bme.readHumidity();\n  Serial.printf(\"Temp: %.1fC | RH: %.1f%%\\n\", t, h);\n  delay(2000);\n}",
+    "notes": "Rev 1.2: Verified 3.3V I2C bus sharing at 400kHz.",
+    "version": "v1.2",
+    "createdAt": "2026-11-23T10:10:06.012Z",
+    "updatedAt": "2026-11-23T10:10:06.012Z"
+  },
+  {
+    "id": "proj-seed-radar",
+    "name": "Arduino UNO Ultrasonic Radar Scanner",
+    "description": "180-degree SG90 servo sweep with HC-SR04 sonar and acoustic proximity buzzer.",
+    "mcuId": "arduino-uno-r3",
+    "placedComponents": [
+      {
+        "instanceId": "c_sonar",
+        "componentId": "hcsr04-ultrasonic",
+        "x": 520,
+        "y": 80
+      },
+      {
+        "instanceId": "c_servo",
+        "componentId": "sg90-servo",
+        "x": 520,
+        "y": 230
+      },
+      {
+        "instanceId": "c_buzz",
+        "componentId": "piezo-buzzer",
+        "x": 520,
+        "y": 370
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "fromNode": "mcu",
+        "fromPin": "5V",
+        "toNode": "c_sonar",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w2",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_sonar",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w3",
+        "fromNode": "mcu",
+        "fromPin": "D5",
+        "toNode": "c_sonar",
+        "toPin": "TRIG",
+        "color": "#2563eb"
+      },
+      {
+        "id": "w4",
+        "fromNode": "c_sonar",
+        "fromPin": "ECHO",
+        "toNode": "mcu",
+        "toPin": "D7",
+        "color": "#059669"
+      },
+      {
+        "id": "w5",
+        "fromNode": "mcu",
+        "fromPin": "5V",
+        "toNode": "c_servo",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w6",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_servo",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w7",
+        "fromNode": "mcu",
+        "fromPin": "D9",
+        "toNode": "c_servo",
+        "toPin": "PWM",
+        "color": "#d97706"
+      },
+      {
+        "id": "w8",
+        "fromNode": "mcu",
+        "fromPin": "D3",
+        "toNode": "c_buzz",
+        "toPin": "SIG",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "w9",
+        "fromNode": "c_buzz",
+        "fromPin": "GND",
+        "toNode": "mcu",
+        "toPin": "GND",
+        "color": "#1e293b"
+      }
+    ],
+    "code": "// 180-Deg Ultrasonic Radar Scanner\n#include <Servo.h>\nServo scanner;\nconst int TRIG = 5, ECHO = 7, BUZZ = 3;\n\nvoid setup() {\n  Serial.begin(115200);\n  scanner.attach(9);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(BUZZ, OUTPUT);\n}\n\nvoid loop() {\n  for (int angle = 15; angle <= 165; angle += 10) {\n    scanner.write(angle);\n    delay(60);\n    digitalWrite(TRIG, LOW); delayMicroseconds(2);\n    digitalWrite(TRIG, HIGH); delayMicroseconds(10);\n    digitalWrite(TRIG, LOW);\n    float cm = pulseIn(ECHO, HIGH) * 0.0343 / 2.0;\n    if (cm < 30.0) tone(BUZZ, 2200, 80);\n    Serial.print(angle); Serial.print(\",\"); Serial.println(cm);\n  }\n}",
+    "notes": "Alert threshold tuned to 30 cm.",
+    "version": "v1.0",
+    "createdAt": "2026-11-23T10:10:06.012Z",
+    "updatedAt": "2026-11-23T10:10:06.012Z"
+  },
+  {
+    "id": "proj-seed-greenhouse",
+    "name": "Pico W Greenhouse Climate Controller",
+    "description": "MicroPython climate loop with DHT22, LDR luminance sensing, and SSD1306 display.",
+    "mcuId": "rpi-pico-w",
+    "placedComponents": [
+      {
+        "instanceId": "c_dht",
+        "componentId": "dht22-sensor",
+        "x": 520,
+        "y": 90
+      },
+      {
+        "instanceId": "c_ldr",
+        "componentId": "ldr-module",
+        "x": 520,
+        "y": 220
+      },
+      {
+        "instanceId": "c_oled",
+        "componentId": "oled-ssd1306",
+        "x": 520,
+        "y": 350
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "fromNode": "mcu",
+        "fromPin": "3V3",
+        "toNode": "c_dht",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w2",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_dht",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w3",
+        "fromNode": "c_dht",
+        "fromPin": "DATA",
+        "toNode": "mcu",
+        "toPin": "GP16",
+        "color": "#059669"
+      },
+      {
+        "id": "w4",
+        "fromNode": "mcu",
+        "fromPin": "3V3",
+        "toNode": "c_ldr",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w5",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_ldr",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w6",
+        "fromNode": "c_ldr",
+        "fromPin": "AO",
+        "toNode": "mcu",
+        "toPin": "GP26",
+        "color": "#d97706"
+      },
+      {
+        "id": "w7",
+        "fromNode": "mcu",
+        "fromPin": "3V3",
+        "toNode": "c_oled",
+        "toPin": "VCC",
+        "color": "#dc2626"
+      },
+      {
+        "id": "w8",
+        "fromNode": "mcu",
+        "fromPin": "GND",
+        "toNode": "c_oled",
+        "toPin": "GND",
+        "color": "#1e293b"
+      },
+      {
+        "id": "w9",
+        "fromNode": "mcu",
+        "fromPin": "GP4",
+        "toNode": "c_oled",
+        "toPin": "SDA",
+        "color": "#059669"
+      },
+      {
+        "id": "w10",
+        "fromNode": "mcu",
+        "fromPin": "GP5",
+        "toNode": "c_oled",
+        "toPin": "SCL",
+        "color": "#7c3aed"
+      }
+    ],
+    "code": "# Raspberry Pi Pico W MicroPython Greenhouse Loop\nfrom machine import Pin, ADC, I2C\nimport dht, time\n\nsensor = dht.DHT22(Pin(16))\nldr = ADC(Pin(26))\nfan = Pin(15, Pin.OUT)\n\nwhile True:\n    sensor.measure()\n    temp = sensor.temperature()\n    fan.value(1 if temp > 28 else 0)\n    print(f\"Temp: {temp}C | Lux ADC: {ldr.read_u16()}\")\n    time.sleep(2)",
+    "notes": "Fan hysteresis threshold set at 28C.",
+    "version": "v1.1",
+    "createdAt": "2026-11-23T10:10:06.012Z",
+    "updatedAt": "2026-11-23T10:10:06.012Z"
+  }
+]

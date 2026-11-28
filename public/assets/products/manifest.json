@@ -1,0 +1,17 @@
+{
+  "arduino-uno-r3": "/assets/products/arduino-uno-r3.jpg",
+  "arduino-nano-v3": "/assets/products/arduino-nano-v3.png",
+  "arduino-mega-2560": "/assets/products/arduino-mega-2560.jpg",
+  "esp32-wroom-32": "/assets/products/esp32-wroom-32.jpg",
+  "esp32-s3": "/assets/products/esp32-s3.jpg",
+  "esp8266-nodemcu": "/assets/products/esp8266-nodemcu.jpg",
+  "raspberry-pi-5": "/assets/products/raspberry-pi-5.jpg",
+  "raspberry-pi-4b": "/assets/products/raspberry-pi-4b.jpg",
+  "rpi-pico-w": "/assets/products/rpi-pico-w.jpg",
+  "teensy-4-1": "/assets/products/teensy-4-1.jpg",
+  "dht22-sensor": "/assets/products/dht22-sensor.jpg",
+  "hcsr04-ultrasonic": "/assets/products/hcsr04-ultrasonic.jpg",
+  "mpu6050-imu": "/assets/products/mpu6050-imu.jpg",
+  "ldr-module": "/assets/products/ldr-module.jpg",
+  "sg90-servo": "/assets/products/sg90-servo.jpg"
+}

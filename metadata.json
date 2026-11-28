@@ -1,0 +1,6 @@
+{
+  "name": "CircuitForge Studio",
+  "description": "End-to-end IoT engineering workbench with multi-MCU circuit simulation, Gemini firmware coding and debugging, parts marketplace, cloud project storage, DIY blueprints, and embedded systems academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
